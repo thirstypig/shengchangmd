@@ -8,6 +8,10 @@ import { getTranslation } from '@i18n/locales';
 interface Photo {
   src: string;
   alt: string;
+  /** A required attribution, e.g. the Arcadia Public Library's condition of
+   *  permission. Rendered under the caption and in the lightbox, never only in
+   *  alt text, because a credit has to be readable by every visitor. */
+  credit?: string;
 }
 
 interface Props {
@@ -26,7 +30,7 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
 <div class="photo-gallery">
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
     {photos.map((photo) => (
-      <a href={photo.src} class="gallery-item block">
+      <a href={photo.src} class="gallery-item block" data-credit={photo.credit}>
         <img
           src={photo.src}
           alt={photo.alt}
@@ -34,6 +38,7 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
           class="w-full h-48 sm:h-56 object-contain bg-white rounded-lg border border-gray-200 gallery-thumb"
         />
         <p class="gallery-caption-inline">{photo.alt}</p>
+        {photo.credit && <p class="gallery-credit">{photo.credit}</p>}
       </a>
     ))}
   </div>
@@ -57,7 +62,10 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
     <div class="gallery-panel" role="dialog" aria-modal="true" aria-label={viewerLabel}>
       <figure class="gallery-figure">
         <img class="gallery-lightbox-img" src="" alt="" />
-        <figcaption class="gallery-caption"></figcaption>
+        <figcaption class="gallery-caption">
+          <span class="gallery-caption-text"></span>
+          <span class="gallery-caption-credit"></span>
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -78,6 +86,13 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
   .gallery-caption-inline {
     margin: 0.5rem 0 0;
     font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .gallery-credit {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    font-style: italic;
     color: var(--text-muted);
     line-height: 1.4;
   }
@@ -121,6 +136,19 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
     font-size: 0.95rem;
     line-height: 1.5;
   }
+  .gallery-caption-text,
+  .gallery-caption-credit {
+    display: block;
+  }
+  .gallery-caption-credit {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0.85;
+  }
+  .gallery-caption-credit:empty {
+    display: none;
+  }
 
   .gallery-btn {
     position: fixed;
@@ -160,12 +188,13 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
     const items = Array.from(root.querySelectorAll<HTMLAnchorElement>('.gallery-item'));
     const overlay = root.querySelector<HTMLDivElement>('.gallery-overlay');
     const img = root.querySelector<HTMLImageElement>('.gallery-lightbox-img');
-    const caption = root.querySelector<HTMLElement>('.gallery-caption');
+    const caption = root.querySelector<HTMLElement>('.gallery-caption-text');
+    const credit = root.querySelector<HTMLElement>('.gallery-caption-credit');
     const closeBtn = root.querySelector<HTMLButtonElement>('.gallery-close');
     const prevBtn = root.querySelector<HTMLButtonElement>('.gallery-prev');
     const nextBtn = root.querySelector<HTMLButtonElement>('.gallery-next');
 
-    if (!overlay || !img || !caption || !closeBtn || !prevBtn || !nextBtn || items.length === 0) return;
+    if (!overlay || !img || !caption || !credit || !closeBtn || !prevBtn || !nextBtn || items.length === 0) return;
 
     const focusable = [closeBtn, prevBtn, nextBtn];
     let currentIndex = 0;
@@ -179,6 +208,7 @@ const viewerLabel = getTranslation(locale, 'gallery.viewer');
       img!.src = item.getAttribute('href') ?? '';
       img!.alt = alt;
       caption!.textContent = alt;
+      credit!.textContent = item.dataset.credit ?? '';
     }
 
     function open(index: number) {
