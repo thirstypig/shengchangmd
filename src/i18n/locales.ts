@@ -244,6 +244,7 @@ export const translations = {
       previous: 'Previous photo',
       next: 'Next photo',
       viewer: 'Photo viewer',
+      arcadiaCredit: 'Courtesy of the Arcadia Public Library, Arcadia History Collection',
     },
     footer: {
       hours: 'Hours',
@@ -487,6 +488,7 @@ export const translations = {
       previous: '上一張',
       next: '下一張',
       viewer: '照片檢視器',
+      arcadiaCredit: '照片由 Arcadia 公共圖書館提供（Arcadia History Collection）',
     },
     footer: {
       hours: '門診時間',
@@ -691,6 +693,7 @@ export const translations = {
       previous: '上一张',
       next: '下一张',
       viewer: '照片检视器',
+      arcadiaCredit: '照片由 Arcadia 公共图书馆提供（Arcadia History Collection）',
     },
     footer: {
       hours: '门诊时间',
