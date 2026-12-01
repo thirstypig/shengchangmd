@@ -5,6 +5,11 @@ import { fileURLToPath } from 'node:url';
 /**
  * Guards the personal photo gallery's must-stay-unlinked invariant.
  *
+ * Since 2026-11-30 the gallery itself lives at life.shengchangmd.com/family/
+ * (repo thirstypig/sheng-chang-life) and this route is a stub linking there.
+ * The invariants below still apply to the stub: it must stay noindex, free of
+ * practice chrome, out of the sitemap, and free of images.
+ *
  * This page (src/pages/family-photos-2026.astro) exists specifically to be
  * reachable only by direct URL: no nav/footer link, forced noindex
  * regardless of the ALLOW_INDEXING build flag, and excluded from the
@@ -61,6 +66,18 @@ describe('the personal gallery page stays unlinked and unindexed', () => {
     // computed from ALLOW_INDEXING and locale review status, and this page
     // must stay noindex regardless of both.
     expect(pageSource).toMatch(/<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*\/?>/);
+  });
+
+  // Since 2026-11-30 the 83-photo gallery lives at life.shengchangmd.com/family/
+  // (repo thirstypig/sheng-chang-life) and this route is a one-line stub that
+  // points there, so old bookmarks still work. It must stay a stub: re-growing
+  // a photo grid here would re-publish images this repo no longer ships.
+  it('is a stub that links the life-site family page', () => {
+    expect(pageCode).toContain('href="https://life.shengchangmd.com/family/"');
+  });
+
+  it('renders no images', () => {
+    expect(pageCode).not.toMatch(/<img\b/i);
   });
 
   it('is excluded from the sitemap in astro.config.mjs', () => {

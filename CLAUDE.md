@@ -407,16 +407,21 @@ what you are about to publish, in every locale and in the structured data.**
   on the About page (PR #56, merged 2026-08-26): the 1995 library
   groundbreaking and two council-chamber photos, in
   `public/images/recognition/`. They're used exactly as
-  supplied, watermark and all — the owner's own choice, not an oversight. **A
+  supplied, watermark and all — the owner's own choice, not an oversight.
+  **Moved 2026-11-30:** with the rest of the recognition strip, these three
+  now live on life.shengchangmd.com (repo thirstypig/sheng-chang-life), and
+  `public/images/recognition/` is deleted from this repo. **A
   c.1996 portrait from the same collection is still not copied into `public/`**
   — permission covers what was actually requested and supplied, not the whole
   collection by extension; treat any *other* item from this archive as still
   requiring the same confirmation before it's copied, not assumed covered by
   this one.
-- **Two videos of Dr. Chang are live on the About page** (2026-10-15), both
+- **Two videos of Dr. Chang were on the About page** from 2026-10-15 until
+  **2026-11-30, when they moved to life.shengchangmd.com/videos/** (repo
+  thirstypig/sheng-chang-life) and `VideoLinks.astro` was deleted here. Both
   from the September 26, 2026 Chinese American Museum gala and both on Min Mey
   Chang's own YouTube channel (`@minmeychang`), supplied by the owner. They
-  render through `src/components/VideoLinks.astro` as **thumbnail links, not
+  rendered through `src/components/VideoLinks.astro` as **thumbnail links, not
   embeds**, for the same reason minmeychang.com gives: an iframe loads about a
   megabyte of Google JavaScript per visit. Before these, no video had been
   found despite targeted searching. Chinese-language press coverage is near-absent:
@@ -457,8 +462,12 @@ what you are about to publish, in every locale and in the structured data.**
   `src-photos/dr-and-mrs-chang-crop.jpg`. Unused, and deliberately not in
   `public/` — anything there is served publicly, and whether Mrs. Chang has a
   role in the practice is unconfirmed.
-- **The About-page recognition strip and the personal gallery are live**
-  (PR #52, #53, #56, all merged and deployed 2026-08-26): certificates, civic
+- **The About-page recognition strip and the personal gallery went live**
+  (PR #52, #53, #56, all merged and deployed 2026-08-26) and **moved to
+  life.shengchangmd.com on 2026-11-30** (`/recognition/` and the unlisted
+  `/family/`; repo thirstypig/sheng-chang-life). This repo's
+  `/family-photos-2026/` is now a noindex stub linking there. What they
+  held: certificates, civic
   photos, the Arcadia Police Department and Library groundbreakings, 2 City
   Council chamber photos, 2 podium speeches and 3 newspaper clippings — and
   an unlinked personal gallery at `/family-photos-2026/` with 83 photos (5
@@ -472,7 +481,8 @@ what you are about to publish, in every locale and in the structured data.**
   Chamber of Commerce/mayoral plaques that independently corroborate the
   council terms (1994–1998, 2000–2004) and confirm the rotating mayoralty's
   dates in writing (Centennial Year, April–July 2003). The strip's
-  click-opens-a-new-tab links were replaced by `src/components/PhotoGallery.astro`,
+  click-opens-a-new-tab links were replaced by `src/components/PhotoGallery.astro`
+  (deleted 2026-11-30 with the strip),
   a shared lightbox (caption, prev/next, keyboard nav, focus trap) used by all
   three locale pages — no external dependency, matching this repo's
   zero-npm-UI-package convention. **Two of the four new plaque photos needed a
@@ -488,7 +498,9 @@ what you are about to publish, in every locale and in the structured data.**
   reorder/recaption/add/remove recognition photos himself via a
   GitHub-API-backed PR flow, without going through a full review each time —
   [`docs/superpowers/specs/2026-08-26-recognition-photo-admin-page-design.md`](docs/superpowers/specs/2026-08-26-recognition-photo-admin-page-design.md).
-  Approved 2026-08-26, **not yet built**.
+  Approved 2026-08-26, never built, and **superseded 2026-11-30** by the
+  sheng-chang-life repo's archive editor, since the photos it would manage
+  no longer live here.
 - **Chinese SEO shipped 2026-09-14 (PR #64); the Chinese pages are indexed
   since 2026-09-22**, ahead of Dr. Chang's read — see the indexing paragraphs
   at the end of Deployment. Two owner decisions from 2026-09-14:
@@ -549,13 +561,21 @@ either destination should be added to this file too and derived from that
 folder with `scripts/prepare-photo-assets.sh`, not by hand-copying a file into
 `public/`.
 
-**Two things are deliberately published from that folder, unlike `src-photos/`:**
+**Both destinations moved to life.shengchangmd.com (repo
+thirstypig/sheng-chang-life) on 2026-11-30.** `public/images/recognition/`,
+`public/images/gallery/` and `src/data/galleryPhotos.ts` are deleted here, and
+`scripts/prepare-photo-assets.sh` must not be re-run in this repo (it would
+recreate them); it stays for its `BLOCKED` list. The paragraph below records
+what was published from that folder while it lived here.
+
+**Two things were deliberately published from that folder, unlike `src-photos/`:**
 a curated **22-photo recognition strip** on the About page (certificates,
 civic/association photos, the police HQ and library groundbreakings, council
 chamber photos, podium speeches, newspaper clippings, and — as of PR #59 — a
 1998 delegation banquet and 4 Chamber of Commerce/mayoral plaques —
 `public/images/recognition/`), and an **unlinked personal gallery** at
-`/family-photos-2026/` (`public/images/gallery/`, 83 photos). The gallery page hand-writes its own `<meta name="robots"
+`/family-photos-2026/` (`public/images/gallery/`, 83 photos). That route is now
+a one-sentence stub linking to life.shengchangmd.com/family/. It still hand-writes its own `<meta name="robots"
 content="noindex, nofollow">` rather than using `BaseLayout` — that page must
 **never** gain a nav/footer link, and must stay excluded from the sitemap filter
 in `astro.config.mjs`. `tests/routes/gallery-unlisted.test.ts` guards both.
@@ -582,7 +602,7 @@ automated check in this repo passed while this was about to ship:
 npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
-npm test                             # 290 vitest tests (288 + 1 skipped file with no dist/)
+npm test                             # 300 vitest tests (299 + 1 skipped file with no dist/)
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -600,7 +620,7 @@ touching the build config.
 
 ## Tests
 
-Sixteen files, 290 tests, run with `npm test`. **One of them reads `dist/` and
+Seventeen files, 300 tests (299 passing, 1 skipped), run with `npm test`. **One of them reads `dist/` and
 skips itself when there is none**, which is always the case in the pre-build
 `npm test` step in CI. Since 2026-10-15 a post-build workflow step runs it
 again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
@@ -647,7 +667,12 @@ again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
   `<locale>/` folder (`american-english` got the same widening, for `en/`).
   Both used to read one directory level, so a page in a subfolder or an
   article would have passed while saying 医生 or "colour" — demonstrated by
-  planting both, with every language test still green
+  planting both, with every language test still green. The key-by-key zip
+  has exactly one exemption, `ZH_HANS_ONLY_INSERTIONS`: `aboutPage.lifeLink`
+  in zh-hans adds （繁体中文） because the life site it links has no Simplified
+  pages. The insertion is stripped before zipping, not skipped, and a test
+  fails if it outlives its reason. Do not grow that list to make a mismatched
+  translation pass
 - `tests/i18n/alternates.test.ts` — the hreflang cluster, now computed in
   `src/i18n/alternates.ts` rather than inline in `BaseLayout.astro`, where no
   test could reach it. Covers nested routes and canonicals without a trailing
@@ -696,7 +721,10 @@ again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
   doctor's home address as GPS coordinates**, ~14 of them on the indexed About
   page, for weeks. The August 2026 privacy review that blocked four photos read
   what the pictures *showed*; nothing reads what the files *carry*. Stripping now
-  happens in `scripts/prepare-photo-assets.sh` on every export
+  happens in `scripts/prepare-photo-assets.sh` on every export. Since the
+  recognition strip and gallery moved out on 2026-11-30 the portrait is the
+  only JPEG left, so the anti-vacuity check names that file instead of
+  requiring more than 50
   ([write-up](docs/solutions/logic-errors/photo-content-outside-every-text-based-guard.md))
 - `tests/routes/internal-links-exist.test.ts` — every internal `href` in the
   built site must point at a page that was built. `LanguageSwitcher.astro` built
@@ -713,12 +741,18 @@ again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
   must-stay-unlinked invariant: no import of `BaseLayout`/`Header`/
   `StickyCallBar`/`WeChatQR`/`CallButton`/`Footer`, a hardcoded (not computed)
   `noindex` meta tag, and an explicit exclusion in `astro.config.mjs`'s sitemap
-  filter. Guards the exact regression that happened once during development —
+  filter, and since 2026-11-30 that the route is a stub: it links
+  `https://life.shengchangmd.com/family/` and renders no `<img`. Guards the exact regression that happened once during development —
   the page correctly rendered `noindex` while still being auto-discovered into
   the sitemap by Astro's sitemap integration, caught only by a human reading the
   built sitemap file, not by any test. Also asserts the asset-prep script's
   `BLOCKED` list names every currently-excluded source file, so a future re-run
   cannot silently resurrect a privacy-cut photo
+- `tests/routes/about-life-link.test.ts` — all three About pages link
+  life.shengchangmd.com (zh-hans to the Traditional pages, since the life site
+  has none in Simplified) through `aboutPage.lifeLink`; the zh-hans label says
+  繁体中文; and no file under `src/` references `/images/recognition/` or
+  `/images/gallery/`, the directories that moved out on 2026-11-30
 - `tests/data/immigration-exam.test.ts` — pins the rule that a null fact in
   `practice.immigrationExam` renders no line, and pins the live unknowns
   (`feeAmount`, `vaccinesOnSite`, `typicalVisits`) to `null` until the office
