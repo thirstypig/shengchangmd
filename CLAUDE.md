@@ -873,6 +873,8 @@ on push to `main`. DNS is an apex domain on Squarespace nameservers, resolving
 to the four GitHub Pages A records; `www` redirects to the apex. The Let's
 Encrypt certificate covers both names.
 
+**`main` is protected (2026-12-01).** A GitHub ruleset ("Protect main", repo Settings → Rules) requires a pull request and a green `check` job from `ci.yml` before anything lands on `main`, and blocks force-pushes and deleting the branch. No one can bypass it, admins included: agents act through the owner's own GitHub account, so an admin bypass would be theirs too. In a real emergency, switch the ruleset off in Settings → Rules and back on afterward.
+
 `SITE_URL` in the workflow feeds every canonical URL, sitemap entry, hreflang
 link and JSON-LD `@id`. Nothing else should hardcode the domain — pages derive it
 via `new URL(path, Astro.site)`.

@@ -1,6 +1,6 @@
 # STATUS — shengchangmd
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## One-line description
 Trilingual (English, Traditional Chinese, Simplified Chinese) static website for the family medicine practice of Sheng Chang, M.D., in San Gabriel, CA.
@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- Branch protection (2026-12-01): `main` is protected by a GitHub ruleset: a pull request with a green `check` is required, force-pushes and deletion are blocked, and no one can bypass it, admins included.
 - Browser tests (2026-11-30): first Playwright suite, 82 tests (41 each in Chromium and WebKit) covering calling the practice (tel: links and contrast at rest and hover, both themes), hours and address, the language switcher on every built page, the theme toggle and `--brand-fill` surfaces, and phone-width layout. Runs in deploy and in a new pull-request CI workflow. Its first run found two production defects, both fixed in the same PR: the sticky call bar's label was 3.06:1 in dark mode, and the English header overflowed by 11px at 320px.
 - About pages slimmed (2026-11-30): Dr. Chang's civic history, the 22 recognition photos, the two gala videos and the 83-photo family gallery moved to his own site, https://life.shengchangmd.com (repo thirstypig/sheng-chang-life). The About pages keep the professional background, credentials, a short council/mayor paragraph and a link out in all three locales; `/family-photos-2026/` is now a noindex stub linking to the life site.
 - I-693 exams now stated as available for children too, the one exception to the under-18 limit; ABFM most recent certification corrected 2026 → 2020 (both per Dr. Chang, 2026-11-12).
@@ -55,6 +56,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 4. Deferred: Spanish/Vietnamese pages (needs fluent reviewer), attorney referral page.
 
 ## Decisions changed recently
+- Branch protection on `main` has no bypass, not even for admins (2026-12-01). Why: agents act through the owner's GitHub account, so an admin bypass would let them push to `main` too. Emergency path: switch the ruleset off in Settings → Rules.
 - Civic history, recognition photos, videos and family gallery moved off the practice site to life.shengchangmd.com (2026-11-30); the recognition-photo admin page spec is superseded by that repo's archive editor.
 - Chinese pages switched from `noindex` to indexed (2026-09-22), ahead of the owner's review.
 - Articles publish without a physician-review claim; `reviewedBy` only set after review (2026-09-22).
