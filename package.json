@@ -10,6 +10,7 @@
     "postbuild": "node scripts/verify-css.mjs && node scripts/verify-build.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "schedule:encrypt": "node scripts/encrypt-schedule.mjs"
   },
   "dependencies": {
@@ -17,6 +18,7 @@
     "astro": "^5.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "^4.3.3",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.6.0",

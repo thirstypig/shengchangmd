@@ -1,0 +1,66 @@
+name: CI
+
+# The same checks as deploy.yml's build job, on pull requests, so a regression
+# shows up on the PR that caused it instead of blocking the deploy after merge.
+# Deliberately a separate workflow: it has no Pages permissions and no deploy
+# job, so a PR can never publish anything. Keep its steps in step with
+# deploy.yml; a check added there and not here only runs after merge.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Tests
+        run: npm test
+
+      # Same env as deploy.yml. Without ALLOW_INDEXING every reviewed page is
+      # built noindex while the sitemap lists it, and verify-build (postbuild)
+      # correctly fails the build (CLAUDE.md, Setup).
+      - run: npm run build
+        env:
+          SITE_URL: https://shengchangmd.com
+          ALLOW_INDEXING: "true"
+
+      # Copied from deploy.yml: tests that read dist/ skip in `npm test`, so
+      # they run here with REQUIRE_DIST, under which a missing dist/ fails.
+      - name: Build-output tests
+        run: npx vitest run tests/routes/internal-links-exist.test.ts
+        env:
+          REQUIRE_DIST: "1"
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

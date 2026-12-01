@@ -10,8 +10,8 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Owner priority (todo 010): immigration medical exams (Form I-693) first, new patients of any kind second.
 
 ## Stack & hosting
-- Astro 5, Tailwind CSS 4, TypeScript, Vitest; `@astrojs/sitemap`.
-- GitHub Pages via `.github/workflows/deploy.yml` on push to `main`.
+- Astro 5, Tailwind CSS 4, TypeScript, Vitest, Playwright (Chromium + WebKit); `@astrojs/sitemap`.
+- GitHub Pages via `.github/workflows/deploy.yml` on push to `main`; `.github/workflows/ci.yml` runs the same checks on pull requests.
 - Custom domain via `CNAME`. No analytics on the site.
 
 ## URLs
@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- Browser tests (2026-11-30): first Playwright suite, 82 tests (41 each in Chromium and WebKit) covering calling the practice (tel: links and contrast at rest and hover, both themes), hours and address, the language switcher on every built page, the theme toggle and `--brand-fill` surfaces, and phone-width layout. Runs in deploy and in a new pull-request CI workflow. Its first run found two production defects, both fixed in the same PR: the sticky call bar's label was 3.06:1 in dark mode, and the English header overflowed by 11px at 320px.
 - About pages slimmed (2026-11-30): Dr. Chang's civic history, the 22 recognition photos, the two gala videos and the 83-photo family gallery moved to his own site, https://life.shengchangmd.com (repo thirstypig/sheng-chang-life). The About pages keep the professional background, credentials, a short council/mayor paragraph and a link out in all three locales; `/family-photos-2026/` is now a noindex stub linking to the life site.
 - I-693 exams now stated as available for children too, the one exception to the under-18 limit; ABFM most recent certification corrected 2026 → 2020 (both per Dr. Chang, 2026-11-12).
 - Form I-693 page in three locales with FAQ and JSON-LD (PR #67, 2026-09-22).
