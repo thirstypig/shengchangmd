@@ -61,11 +61,15 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
       Name and speciality stack, both at the same size — the speciality is set
       in the lighter weight and muted color so it reads as a subtitle without
       shrinking to unreadable small print.
+
+      Below 360px the wordmark steps down one size: at text-lg, "Sheng Chang,
+      M.D." pushed the menu button 11px past the edge of a 320px screen
+      (found by tests/e2e/mobile-layout.spec.ts, 2026-11-30).
     */}
     <a href={homeHref} class="flex items-center gap-3 shrink-0 leading-tight">
       <Logo {locale} size={44} />
       <span class="flex flex-col">
-        <span class="text-lg md:text-xl font-serif font-semibold text-primary-600">
+        <span class="max-[359px]:text-base text-lg md:text-xl font-serif font-semibold text-primary-600">
           {wordmark}
         </span>
         <span class="text-base md:text-lg font-serif font-normal text-gray-600 whitespace-nowrap">

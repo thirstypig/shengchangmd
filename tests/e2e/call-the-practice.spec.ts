@@ -66,12 +66,8 @@ for (const locale of LOCALES) {
         await expect(link).toHaveAttribute('href', TEL);
         await expect(link).toContainText(practice.phone);
 
-        // KNOWN DEFECT (found by this spec 2026-11-30, not fixed here): in dark
-        // mode the label is `color: var(--surface)` (#1a191d) on
-        // `--brand-fill` (#ad4252), 3.06:1. --brand-fill does not invert, so
-        // its label must be --on-brand-fill, which StickyCallBar.astro does not
-        // use. Remove the fixme once that is decided and fixed.
-        test.fixme(theme === 'dark', 'sticky bar label is --surface on --brand-fill in dark mode, 3.06:1');
+        // Fixed 2026-11-30: the label was --surface on --brand-fill in dark mode,
+        // 3.06:1. It is --on-brand-fill now, which does not invert either.
 
         await page.mouse.move(0, 0);
         for (const target of [link, link.locator('.sticky-call-number'), link.locator('.sticky-call-label')]) {

@@ -23,12 +23,8 @@ for (const locale of LOCALES) {
       test.beforeEach(async ({ page }) => page.setViewportSize({ width, height: HEIGHT }));
 
       test('nothing overflows the viewport sideways', async ({ page }) => {
-        // KNOWN DEFECT (found by this spec 2026-11-30, not fixed here): on
-        // every English page at 320px the header's menu button
-        // (#mobile-menu-toggle) ends at x=331, 11px past the edge, so
-        // scrollWidth is 331. The English wordmark is wider than the Chinese
-        // one; zh-hant and zh-hans fit. Remove the fixme once it is fixed.
-        test.fixme(locale === 'en' && width === 320, 'English header menu button overflows by 11px at 320px');
+        // Fixed 2026-11-30: at 320px the English wordmark pushed the menu
+        // button 11px off-screen. Header.astro steps it down below 360px.
 
         for (const p of PAGES) {
           const path = `${prefix(locale)}${p}`;

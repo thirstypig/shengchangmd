@@ -842,12 +842,14 @@ phone width. They assert DOM state and computed styles, never screenshots.
   the right edge, and the sticky call bar is inside the viewport, uncovered, at
   least 44×44, and still there after scrolling to the bottom
 
-**Two of them are `test.fixme` for real defects they found on 2026-11-30**, left
-unfixed for the owner to decide: the sticky call bar's label is `--surface` on
-`--brand-fill`, which is 3.06:1 in dark mode (it should be `--on-brand-fill`;
-`contrast.test.ts` never paired those two tokens), and on every English page at
-320px the header's menu button ends 11px past the right edge. Remove the
-`fixme` when each is fixed.
+**On their first run, on 2026-11-30, they found two real defects on production**
+that every source- and HTML-reading check had passed, and both were fixed in
+the same PR (#104): the sticky call bar's label was `--surface` on
+`--brand-fill`, 3.06:1 in dark mode — the practice's primary call to action, on
+every page — and is now `--on-brand-fill` (`contrast.test.ts` already checked
+that token pair; nothing checked that the component *used* it); and on every
+English page at 320px the header's menu button ended 11px past the right edge,
+fixed by stepping the wordmark down one size below 360px in `Header.astro`.
 
 **Pull requests now get CI.** `.github/workflows/ci.yml` runs on every PR to
 `main`: typecheck, `npm test`, the build, the build-output tests and Playwright,
