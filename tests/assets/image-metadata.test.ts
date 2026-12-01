@@ -101,7 +101,12 @@ const FILES = jpegFiles(IMAGES_DIR);
 
 describe('images under public/images/ carry no EXIF GPS block', () => {
   it('finds JPEGs to check, so the test cannot pass vacuously', () => {
-    expect(FILES.length).toBeGreaterThan(50);
+    // The floor was "more than 50" while the recognition strip and the family
+    // gallery were published from this repo. Both moved to life.shengchangmd.com
+    // (repo thirstypig/sheng-chang-life) on 2026-11-30, leaving the portrait as
+    // the only JPEG here. Naming the file is a stronger anti-vacuity check than
+    // any count: if the walk stops reaching public/images/, this fails.
+    expect(FILES.map((f) => relative(ROOT, f))).toContain('public/images/dr-sheng-chang.jpg');
   });
 
   it('parses at least one known-clean file without throwing', () => {

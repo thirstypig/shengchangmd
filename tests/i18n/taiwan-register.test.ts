@@ -386,13 +386,40 @@ const flattenStrings = (value: unknown, prefix = ''): [string, string][] =>
 /** 著 is the one character with two legitimate simplified forms (着 / 著). */
 const MULTI_FORM_EXEMPT = new Set(['著']);
 
+/**
+ * Text that zh-hans says and zh-hant deliberately does not, keyed by locale key.
+ * Each entry is removed from the zh-hans string before pairing, so the rest of
+ * the string is still zipped and conflict-checked rather than skipped.
+ *
+ * aboutPage.lifeLink: the life site (life.shengchangmd.com) has no Simplified
+ * pages, so the zh-hans About page links to Traditional ones and has to say so.
+ * A zh-hant reader is already reading Traditional and needs no such note.
+ *
+ * Keep this list short. Every entry is a place where the two locales are
+ * allowed to differ, and each must be a real difference in what the reader
+ * needs to know, never a way to make a mismatched translation pass.
+ */
+const ZH_HANS_ONLY_INSERTIONS: Record<string, string> = {
+  'aboutPage.lifeLink': '（繁体中文）',
+};
+
 describe('a Traditional-to-Simplified map derived from the copy itself', () => {
   const hant = new Map(
     flattenStrings(translations['zh-hant']).concat(flattenStrings(practiceLocalized['zh-hant'])),
   );
-  const hans = new Map(
+  const hansRaw = new Map(
     flattenStrings(translations['zh-hans']).concat(flattenStrings(practiceLocalized['zh-hans'])),
   );
+  const hans = new Map(
+    [...hansRaw].map(([k, v]) => [k, k in ZH_HANS_ONLY_INSERTIONS ? v.replace(ZH_HANS_ONLY_INSERTIONS[k], '') : v]),
+  );
+
+  it('every zh-hans-only insertion is still present, so no exemption outlives its reason', () => {
+    for (const [key, insertion] of Object.entries(ZH_HANS_ONLY_INSERTIONS)) {
+      expect(hansRaw.get(key), `${key} no longer exists in zh-hans; drop its exemption`).toBeDefined();
+      expect(hansRaw.get(key), `${key} no longer contains ${insertion}; drop its exemption`).toContain(insertion);
+    }
+  });
 
   // Guards the derivation itself, in the same spirit as "finds the nested blocks
   // to check" in source-integrity. Both assertions below iterate a map and expect

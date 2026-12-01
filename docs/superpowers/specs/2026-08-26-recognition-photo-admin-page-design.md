@@ -1,5 +1,7 @@
 # Unlisted admin page for the About-page recognition photos
 
+> **Superseded 2026-11-30** by the sheng-chang-life repo's archive editor. The recognition photos moved to life.shengchangmd.com (repo thirstypig/sheng-chang-life) and no longer live in this repo. Never built here; kept for history.
+
 Date: 2026-08-26
 Status: approved by owner in chat 2026-08-26
 

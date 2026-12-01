@@ -1,6 +1,14 @@
 #!/bin/bash
 # scripts/prepare-photo-assets.sh
 #
+# DESTINATIONS MOVED, 2026-11-30. The recognition photos and the family gallery
+# now live on life.shengchangmd.com (repo thirstypig/sheng-chang-life), and
+# public/images/recognition/, public/images/gallery/ and src/data/galleryPhotos.ts
+# were deleted from this repo. Do NOT run this script here: it would recreate
+# all three and re-publish photos this site no longer shows. It is kept for its
+# BLOCKED list (never remove an entry without a fresh privacy review; see
+# tests/routes/gallery-unlisted.test.ts) and its metadata-stripping history.
+#
 # One-time asset prep for the About-page recognition photos and the personal
 # gallery. Run manually from the repo root; not part of `npm run build`.
 #
