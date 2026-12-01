@@ -603,6 +603,7 @@ npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
 npm test                             # 300 vitest tests (299 + 1 skipped file with no dist/)
+npm run test:e2e                     # 82 Playwright tests (41 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -620,7 +621,7 @@ touching the build config.
 
 ## Tests
 
-Seventeen files, 300 tests (299 passing, 1 skipped), run with `npm test`. **One of them reads `dist/` and
+Seventeen vitest files, 300 tests (299 passing, 1 skipped), run with `npm test` (the Playwright suite is separate; see below). **One of them reads `dist/` and
 skips itself when there is none**, which is always the case in the pre-build
 `npm test` step in CI. Since 2026-10-15 a post-build workflow step runs it
 again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
@@ -784,7 +785,8 @@ before the build, so a typecheck or locale regression blocks the deploy rather
 than shipping. After the build, a **Build-output tests** step runs the vitest
 files that read `dist/` (today only `internal-links-exist`) with
 `REQUIRE_DIST=1`; a new test that reads `dist/` must be added to that step, or
-it will only ever skip. `postbuild` then runs `scripts/verify-css.mjs` and
+it will only ever skip. The Playwright suite runs after it, against `dist/`
+(see above); `ci.yml` runs the same steps on pull requests. `postbuild` then runs `scripts/verify-css.mjs` and
 `scripts/verify-build.mjs`, which assert against the built output — that a
 referenced asset exists, that the sitemap and the robots meta tag agree, that
 JSON-LD's address matches `practice.ts`, that no page names the retired
@@ -801,6 +803,56 @@ Those are contradiction checks; none of them can be seen from source. The
 `practice.doctorName` and `og:locale` emitted `zh-Hant`, and both looked
 correct in source
 ([write-up](docs/solutions/logic-errors/shared-data-module-locale-strings.md)).
+
+### Playwright (browser) tests
+
+Five spec files under `tests/e2e/`, 41 tests per browser, run in Chromium and
+WebKit (82 total) with `npm run test:e2e`. They load the **built** site through
+`astro preview` on port 3121 (`playwright.config.ts`), so build first with
+`ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
+runners never pick up each other's files. Every check below is one that no
+source- or HTML-reading test can make: a computed color, a hover state, a
+stored theme surviving a reload, a link followed to where it lands, a layout at
+phone width. They assert DOM state and computed styles, never screenshots.
+
+- `call-the-practice.spec.ts` — on the home page in all three locales, every
+  phone link and the sticky call bar dial a `tel:` built from `practice.ts`,
+  and their text reaches 4.5:1 against the background actually behind them
+  (ancestors walked until one is opaque, gradients counted stop by stop) at
+  rest and on hover, in both themes. The shared contrast helper is in
+  `tests/e2e/helpers.ts`
+- `hours-and-address.spec.ts` — `/hours/` and `/location/` in all three locales
+  show the hours and address as `practice.ts` and `locales.ts` give them, the
+  Google and Apple directions links and the map embed are built from
+  `practice.address`, and the hand-written Chinese hours strings state the same
+  clock times as `practice.hours.opens`/`closes`
+- `language-switch.spec.ts` — every page in `dist/` with a switcher (41 today;
+  the floor is 35, so it cannot pass on an empty build): each link goes to the
+  same page in the target locale, returns 200 with the right `<html lang>`
+  and canonical, and a locale is shown as unavailable only if that page was
+  really not built. Plus a clicked round trip en → zh-hant → zh-hans → en
+- `theme-toggle.spec.ts` — the toggle flips `data-theme`, persists across a
+  reload and navigation against the OS preference in both directions, and in
+  dark mode the insurance hero and the sticky call bar resolve to
+  `--brand-fill`, not `--brand`. The home hero is not a branded surface (it is
+  the chop on a neutral gradient), so the insurance hero, the one that turned
+  pink on 2026-08-19, is the one asserted
+- `mobile-layout.spec.ts` — at 320 and 390 px, on home, about, services, the
+  I-693 page, hours and location in all three locales: nothing sticks out past
+  the right edge, and the sticky call bar is inside the viewport, uncovered, at
+  least 44×44, and still there after scrolling to the bottom
+
+**Two of them are `test.fixme` for real defects they found on 2026-11-30**, left
+unfixed for the owner to decide: the sticky call bar's label is `--surface` on
+`--brand-fill`, which is 3.06:1 in dark mode (it should be `--on-brand-fill`;
+`contrast.test.ts` never paired those two tokens), and on every English page at
+320px the header's menu button ends 11px past the right edge. Remove the
+`fixme` when each is fixed.
+
+**Pull requests now get CI.** `.github/workflows/ci.yml` runs on every PR to
+`main`: typecheck, `npm test`, the build, the build-output tests and Playwright,
+with no deploy permissions, and uploads the Playwright report when it fails.
+`deploy.yml` runs the same Playwright step after its build-output tests.
 
 **Every test here was verified by making it fail.** A mutation was introduced
 for each guarded invariant and the expected test confirmed red before being

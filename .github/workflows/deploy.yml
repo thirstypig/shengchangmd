@@ -75,6 +75,17 @@ jobs:
         env:
           REQUIRE_DIST: "1"
 
+      # Browser tests (tests/e2e, playwright.config.ts) against the built dist/,
+      # served by `astro preview`, which the config starts itself. They see what
+      # no source- or HTML-reading test can: computed colors at rest and on
+      # hover, the theme toggle, the language switcher followed to its target,
+      # and layout at phone widths. Chromium and WebKit (Safari).
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -34,3 +34,9 @@ MASTER-PORTS.md
 # Plaintext editorial schedule (topics, target dates, internal notes). Only the
 # AES-GCM-encrypted src/data/schedule.enc.json is committed; this file never is.
 private/
+
+# Playwright output (npm run test:e2e). CI uploads playwright-report/ as an
+# artifact on failure; none of it belongs in the repo.
+test-results/
+playwright-report/
+blob-report/
