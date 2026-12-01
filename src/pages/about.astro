@@ -2,44 +2,12 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroSection from '@components/HeroSection.astro';
 import CallButton from '@components/CallButton.astro';
-import PhotoGallery from '@components/PhotoGallery.astro';
-import VideoLinks from '@components/VideoLinks.astro';
 import { practice } from '@data/practice';
 import { getTranslation } from '@i18n/locales';
 
 const title = `About ${practice.doctorName} | San Gabriel Family Physician`;
 const description = `${practice.doctorName}, a board-certified family physician, has practiced in the San Gabriel Valley since 1979 and served two terms on Arcadia's City Council.`;
 const canonicalUrl = new URL('/about/', Astro.site).href;
-
-// Order matches the curated visual grouping from PR #58 — do not resort to
-// numeric photoN order, which was deliberately broken up. Each alt is a
-// literal getTranslation call (not built from a template string) so
-// tests/data/source-integrity.test.ts can see that every communityPhotos key
-// is actually read by a page.
-const recognitionPhotos = [
-  { src: '/images/recognition/banquet-speech-1987.jpg', alt: getTranslation('en', 'communityPhotos.photo5') },
-  { src: '/images/recognition/la-county-commendation-1988.jpg', alt: getTranslation('en', 'communityPhotos.photo2') },
-  { src: '/images/recognition/speech-arcadia-new-year.jpg', alt: getTranslation('en', 'communityPhotos.photo14') },
-  { src: '/images/recognition/city-council-chambers-1.jpg', alt: getTranslation('en', 'communityPhotos.photo11'), credit: getTranslation('en', 'gallery.arcadiaCredit') },
-  { src: '/images/recognition/city-council-chambers-2.jpg', alt: getTranslation('en', 'communityPhotos.photo12'), credit: getTranslation('en', 'gallery.arcadiaCredit') },
-  { src: '/images/recognition/library-groundbreaking.jpg', alt: getTranslation('en', 'communityPhotos.photo10'), credit: getTranslation('en', 'gallery.arcadiaCredit') },
-  { src: '/images/recognition/police-hq-groundbreaking.jpg', alt: getTranslation('en', 'communityPhotos.photo9') },
-  { src: '/images/recognition/congressional-proclamation-1988.jpg', alt: getTranslation('en', 'communityPhotos.photo1') },
-  { src: '/images/recognition/certificate-of-commendation-1988.jpg', alt: getTranslation('en', 'communityPhotos.photo3') },
-  { src: '/images/recognition/speech-ntu-alumni.jpg', alt: getTranslation('en', 'communityPhotos.photo15') },
-  { src: '/images/recognition/alumni-certificate-2005.jpg', alt: getTranslation('en', 'communityPhotos.photo4') },
-  { src: '/images/recognition/welcome-delegation.jpg', alt: getTranslation('en', 'communityPhotos.photo6') },
-  { src: '/images/recognition/plaque-presentation-1989.jpg', alt: getTranslation('en', 'communityPhotos.photo7') },
-  { src: '/images/recognition/culture-symposium.jpg', alt: getTranslation('en', 'communityPhotos.photo8') },
-  { src: '/images/recognition/press-clipping-culture-center.jpg', alt: getTranslation('en', 'communityPhotos.photo13') },
-  { src: '/images/recognition/press-clipping-doctor-helps-immigrants.jpg', alt: getTranslation('en', 'communityPhotos.photo16') },
-  { src: '/images/recognition/press-clipping-aauw.jpg', alt: getTranslation('en', 'communityPhotos.photo17') },
-  { src: '/images/recognition/welcome-delegation-forestry-1998.jpg', alt: getTranslation('en', 'communityPhotos.photo18') },
-  { src: '/images/recognition/chamber-commerce-council-1998.jpg', alt: getTranslation('en', 'communityPhotos.photo19') },
-  { src: '/images/recognition/chamber-commerce-mayor-2003.jpg', alt: getTranslation('en', 'communityPhotos.photo20') },
-  { src: '/images/recognition/chamber-commerce-council-2004.jpg', alt: getTranslation('en', 'communityPhotos.photo21') },
-  { src: '/images/recognition/mayor-gavel-plaque-2003.jpg', alt: getTranslation('en', 'communityPhotos.photo22') },
-];
 ---
 
 <BaseLayout
@@ -105,13 +73,6 @@ const recognitionPhotos = [
           Community &amp; Public Service
         </h2>
         <div class="prose prose-lg text-gray-700 space-y-6">
-          <p class="leading-relaxed">
-            In 1982, Dr. Chang and his wife, <a
-              href="https://minmeychang.com"
-              class="text-primary-700 underline underline-offset-2 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer">Min Mey Chang</a>, founded the Arcadia Chinese Association to help new immigrants — most of them from Taiwan — who did not yet speak English well. He served as its founding president from 1982 to 1990. The association also helps the immigrant community communicate with the Arcadia city government and the school district.
-          </p>
           {/*
             The two "first Chinese-American" claims below are the only facts on
             this page sourced to a public archive rather than to the owner. Both
@@ -141,54 +102,19 @@ const recognitionPhotos = [
               target="_blank"
               rel="noopener noreferrer">the city's first Chinese-American mayor</a>.
           </p>
-          <p class="leading-relaxed">
-            During his years on the council, he was influential in the <a
-              href="https://arcadiahistory.andornot.net/en/permalink/photographs1491"
-              class="text-primary-700 underline underline-offset-2 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer">renovation of the Arcadia Public Library</a> and a strong supporter of the new Arcadia police headquarters.
-          </p>
           {/*
-            Sources: Sing Tao Daily, 2026-09-12 (linked) and World Journal,
-            2026-09-16 (https://www.worldjournal.com/wj/story/121359/9757656),
-            both naming the couple as joint recipients; date and venue from the
-            museum's own event page
-            (https://camla.org/30th-annual-historymakers-awards-gala/). The
-            award is engraved "Dr. Sheng & Mrs. Min Mey Chang". Recorded in full,
-            with photographs, on minmeychang.com (fact
-            historymakers-lifetime-achievement).
+            These council and mayoral facts also appear on life.shengchangmd.com
+            (repo thirstypig/sheng-chang-life, src/data/facts.ts, ids
+            council-terms, first-chinese-american-council and
+            first-chinese-american-mayor). A change to one must be made in both.
+            The rest of Dr. Chang's civic history, the recognition photos and
+            the videos moved there on 2026-11-30; link out, do not re-grow them here.
           */}
-          <p class="leading-relaxed">
-            On September 26, 2026, the Chinese American Museum in Los Angeles honored Dr. Chang and his wife jointly with its <a
-              href="https://www.singtaousa.com/2026/09/12/news/usa/chinese-american-museum-honors/"
-              class="text-primary-700 underline underline-offset-2 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer">Dr. Dan S. Louie Jr. Lifetime Achievement Award</a>, presented at the museum's 30th Annual Historymakers Awards Gala.
+          <p class="text-lg">
+            <a
+              href="https://life.shengchangmd.com/"
+              class="font-semibold text-primary-700 underline underline-offset-2 hover:no-underline">{getTranslation('en', 'aboutPage.lifeLink')}</a>
           </p>
-        </div>
-        {/* Both videos are on Min Mey Chang's own channel (@minmeychang),
-            confirmed via YouTube oEmbed 2026-10-15, and both are from the
-            gala described in the paragraph above. */}
-        <div class="mt-10">
-          <h3 class="font-semibold text-lg text-gray-900 mb-4">
-            {getTranslation('en', 'videos.heading')}
-          </h3>
-          <VideoLinks
-            locale="en"
-            videos={[
-              { youtubeId: 'HglaC8tWmCY', title: getTranslation('en', 'videos.galaHonored') },
-              { youtubeId: 'xkZWHkp_KV4', title: getTranslation('en', 'videos.honoreeVideo') },
-            ]}
-          />
-        </div>
-        <div class="mt-10">
-          <h3 class="font-semibold text-lg text-gray-900 mb-2">
-            {getTranslation('en', 'communityPhotos.heading')}
-          </h3>
-          <p class="text-gray-600 mb-4">
-            {getTranslation('en', 'communityPhotos.intro')}
-          </p>
-          <PhotoGallery photos={recognitionPhotos} locale="en" />
         </div>
       </div>
     </div>

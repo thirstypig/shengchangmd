@@ -2,8 +2,6 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroSection from '@components/HeroSection.astro';
 import CallButton from '@components/CallButton.astro';
-import PhotoGallery from '@components/PhotoGallery.astro';
-import VideoLinks from '@components/VideoLinks.astro';
 import { practice } from '@data/practice';
 import { getPracticeLocalized, getTranslation } from '@i18n/locales';
 
@@ -15,47 +13,17 @@ const canonicalUrl = new URL('/zh-hant/about/', Astro.site).href;
 /*
   美國機構與組織名稱刻意保留英文 — see the convention recorded in
   src/i18n/locales.ts: an entity keeps its English name unless it has a real
-  name in the target language that readers would expect. Arcadia Chinese
-  Association, Garfield Medical Center and the Arcadia institutions below have
+  name in the target language that readers would expect. Garfield Medical
+  Center and the Arcadia institutions below have
   Chinese names in local usage, but none of them were supplied by the owner and
   guessing at the characters would invent a name. Left in English until he
   confirms them.
 
   This biography was translated here without a native reviewer. Both Chinese
-  locales are `reviewed: false` in locales.ts, so every page in them renders
-  noindex — that gate is what makes this safe to ship. Do not flip `reviewed`
-  for zh-hant until a fluent reader has checked this page.
+  locales have been `reviewed: true` and indexed since 2026-09-22 (the owner's
+  decision, ahead of Dr. Chang's read), so this page is live in search. Any
+  change to it reaches Google the day it merges; flag new Chinese for his read.
 */
-
-// Order matches the curated visual grouping from PR #58 — do not resort to
-// numeric photoN order, which was deliberately broken up. Each alt is a
-// literal getTranslation call (not built from a template string) so
-// tests/data/source-integrity.test.ts can see that every communityPhotos key
-// is actually read by a page.
-const recognitionPhotos = [
-  { src: '/images/recognition/banquet-speech-1987.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo5') },
-  { src: '/images/recognition/la-county-commendation-1988.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo2') },
-  { src: '/images/recognition/speech-arcadia-new-year.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo14') },
-  { src: '/images/recognition/city-council-chambers-1.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo11'), credit: getTranslation('zh-hant', 'gallery.arcadiaCredit') },
-  { src: '/images/recognition/city-council-chambers-2.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo12'), credit: getTranslation('zh-hant', 'gallery.arcadiaCredit') },
-  { src: '/images/recognition/library-groundbreaking.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo10'), credit: getTranslation('zh-hant', 'gallery.arcadiaCredit') },
-  { src: '/images/recognition/police-hq-groundbreaking.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo9') },
-  { src: '/images/recognition/congressional-proclamation-1988.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo1') },
-  { src: '/images/recognition/certificate-of-commendation-1988.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo3') },
-  { src: '/images/recognition/speech-ntu-alumni.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo15') },
-  { src: '/images/recognition/alumni-certificate-2005.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo4') },
-  { src: '/images/recognition/welcome-delegation.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo6') },
-  { src: '/images/recognition/plaque-presentation-1989.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo7') },
-  { src: '/images/recognition/culture-symposium.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo8') },
-  { src: '/images/recognition/press-clipping-culture-center.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo13') },
-  { src: '/images/recognition/press-clipping-doctor-helps-immigrants.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo16') },
-  { src: '/images/recognition/press-clipping-aauw.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo17') },
-  { src: '/images/recognition/welcome-delegation-forestry-1998.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo18') },
-  { src: '/images/recognition/chamber-commerce-council-1998.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo19') },
-  { src: '/images/recognition/chamber-commerce-mayor-2003.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo20') },
-  { src: '/images/recognition/chamber-commerce-council-2004.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo21') },
-  { src: '/images/recognition/mayor-gavel-plaque-2003.jpg', alt: getTranslation('zh-hant', 'communityPhotos.photo22') },
-];
 ---
 
 <BaseLayout
@@ -117,13 +85,6 @@ const recognitionPhotos = [
           社區與公共服務
         </h2>
         <div class="prose prose-lg text-gray-700 space-y-6">
-          <p class="leading-relaxed">
-            1982 年，張醫師與夫人 <a
-              href="https://minmeychang.com"
-              class="text-primary-700 underline underline-offset-2 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer">Min Mey Chang</a> 共同創辦了 Arcadia Chinese Association，協助多來自臺灣、英語尚不流利的新移民。他自 1982 年至 1990 年擔任創會會長。該協會也協助移民社區與 Arcadia 市政府及學區溝通。
-          </p>
           {/*
             兩項「首位華裔」記載出自 Arcadia Weekly，由 Arcadia 公共圖書館的
             Arcadia History Collection 收錄。Deep links only — see the full
@@ -141,47 +102,19 @@ const recognitionPhotos = [
               target="_blank"
               rel="noopener noreferrer">該市首位華裔市長</a>。
           </p>
-          <p class="leading-relaxed">
-            在市議會任職期間，他對 <a
-              href="https://arcadiahistory.andornot.net/en/permalink/photographs1491"
-              class="text-primary-700 underline underline-offset-2 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer">Arcadia 公共圖書館的整修</a>扮演了重要角色，並大力支持新建的 Arcadia 警察總部。
+          {/*
+            These council and mayoral facts also appear on life.shengchangmd.com
+            (repo thirstypig/sheng-chang-life, src/data/facts.ts, ids
+            council-terms, first-chinese-american-council and
+            first-chinese-american-mayor). A change to one must be made in both.
+            The rest of Dr. Chang's civic history, the recognition photos and
+            the videos moved there on 2026-11-30; link out, do not re-grow them here.
+          */}
+          <p class="text-lg">
+            <a
+              href="https://life.shengchangmd.com/zh-hant/"
+              class="font-semibold text-primary-700 underline underline-offset-2 hover:no-underline">{getTranslation('zh-hant', 'aboutPage.lifeLink')}</a>
           </p>
-          {/* Sources: see the English source at src/pages/about.astro.
-              華美博物館 and 呂國芳博士終身成就獎 are the museum's own Chinese
-              names, as printed in both 2026 articles. */}
-          <p class="leading-relaxed">
-            2026 年 9 月 26 日，洛杉磯華美博物館於第 30 屆歷史締造者頒獎典禮，將<a
-              href="https://www.singtaousa.com/2026/09/12/news/usa/chinese-american-museum-honors/"
-              class="text-primary-700 underline underline-offset-2 hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer">呂國芳博士終身成就獎</a>共同頒予張醫師與夫人。
-          </p>
-        </div>
-        {/* Both videos are on Min Mey Chang's own channel (@minmeychang),
-            confirmed via YouTube oEmbed 2026-10-15, and both are from the
-            gala described in the paragraph above. */}
-        <div class="mt-10">
-          <h3 class="font-semibold text-lg text-gray-900 mb-4">
-            {getTranslation('zh-hant', 'videos.heading')}
-          </h3>
-          <VideoLinks
-            locale="zh-hant"
-            videos={[
-              { youtubeId: 'HglaC8tWmCY', title: getTranslation('zh-hant', 'videos.galaHonored') },
-              { youtubeId: 'xkZWHkp_KV4', title: getTranslation('zh-hant', 'videos.honoreeVideo') },
-            ]}
-          />
-        </div>
-        <div class="mt-10">
-          <h3 class="font-semibold text-lg text-gray-900 mb-2">
-            {getTranslation('zh-hant', 'communityPhotos.heading')}
-          </h3>
-          <p class="text-gray-600 mb-4">
-            {getTranslation('zh-hant', 'communityPhotos.intro')}
-          </p>
-          <PhotoGallery photos={recognitionPhotos} locale="zh-hant" />
         </div>
       </div>
     </div>

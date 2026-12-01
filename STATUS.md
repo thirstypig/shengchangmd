@@ -1,6 +1,6 @@
 # STATUS — shengchangmd
 
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-30
 
 ## One-line description
 Trilingual (English, Traditional Chinese, Simplified Chinese) static website for the family medicine practice of Sheng Chang, M.D., in San Gabriel, CA.
@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- About pages slimmed (2026-11-30): Dr. Chang's civic history, the 22 recognition photos, the two gala videos and the 83-photo family gallery moved to his own site, https://life.shengchangmd.com (repo thirstypig/sheng-chang-life). The About pages keep the professional background, credentials, a short council/mayor paragraph and a link out in all three locales; `/family-photos-2026/` is now a noindex stub linking to the life site.
 - I-693 exams now stated as available for children too, the one exception to the under-18 limit; ABFM most recent certification corrected 2026 → 2020 (both per Dr. Chang, 2026-11-12).
 - Form I-693 page in three locales with FAQ and JSON-LD (PR #67, 2026-09-22).
 - Articles section: index, method page, two sourced I-693 articles, AI-drafting disclosure.
@@ -27,7 +28,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Google Search Console verified (2026-09-23); Bing Webmaster Tools imported.
 - Privacy fixes: stripped GPS/EXIF/IPTC/XMP metadata from all published images; real `/privacy/` and `/accessibility/` content.
 - Nav trimmed to five links; footer expanded to a full site map.
-- About page: 2026 Lifetime Achievement Award and two 2026 gala videos.
+- About page: 2026 Lifetime Achievement Award and two 2026 gala videos (moved to life.shengchangmd.com 2026-11-30).
 - Trilingual 404 page; clickable new-patients badge; home hero rewritten as a direct answer.
 - Structured-data vocabulary fixes.
 - CI runs build-output tests after the build (todo 013).
@@ -48,10 +49,10 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 1. Confirm Google indexing beyond the home page; then read Search Console performance about two weeks after.
 2. Workstream D (city pages, Arcadia only) — on hold until indexing is confirmed.
 3. Blog spec and first owner-reviewed post (todo 011).
-4. Recognition-photo admin page (spec approved 2026-08-26, not built).
-5. Deferred: Spanish/Vietnamese pages (needs fluent reviewer), attorney referral page.
+4. Deferred: Spanish/Vietnamese pages (needs fluent reviewer), attorney referral page.
 
 ## Decisions changed recently
+- Civic history, recognition photos, videos and family gallery moved off the practice site to life.shengchangmd.com (2026-11-30); the recognition-photo admin page spec is superseded by that repo's archive editor.
 - Chinese pages switched from `noindex` to indexed (2026-09-22), ahead of the owner's review.
 - Articles publish without a physician-review claim; `reviewedBy` only set after review (2026-09-22).
 - I-693 fee, labs and turnaround kept unpublished (2026-09-21).

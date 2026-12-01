@@ -190,61 +190,8 @@ export const translations = {
         'What USCIS says about how long Form I-693 stays valid, why the form instructions still say two years, and when to file the form with your Form I-485.',
       validityLink: 'Also read: how long your I-693 is good for, and when to file it',
     },
-    videos: {
-      heading: 'Videos',
-      galaHonored:
-        "Dr. and Mrs. Chang honored at the Chinese American Museum's 2026 Historymakers Awards Gala",
-      honoreeVideo: "Dr. and Mrs. Chang's honoree video for the museum's 2026 Historymakers Awards Gala",
-      watchOnYouTube: 'Watch on YouTube',
-    },
-    communityPhotos: {
-      photo1:
-        'Congressional Proclamation of Excellence, Achievement and Commitment presented to Dr. Sheng H. Chang, November 4, 1988',
-      photo2:
-        'County of Los Angeles Commendation to Dr. Sheng H. Chang as founding president of the Arcadia Chinese Association, 1988',
-      photo3: 'Certificate of Commendation presented to Dr. Sheng H. Chang, 1988',
-      photo4:
-        'Certificate of Appreciation from the Alumni Association of Tainan First High School of Southern California, 2005',
-      photo5: 'Dr. Chang speaking at a Chinese community banquet, 1987',
-      photo6: 'Dr. Chang at a welcome reception for overseas Chinese community leaders',
-      photo7: 'Dr. Chang presenting a plaque at a community event, 1989',
-      photo8: 'Dr. Chang speaking at a Chinese culture and education symposium',
-      photo9:
-        'Dr. Chang at the groundbreaking for the Arcadia Police Department, with the City of Arcadia City Council',
-      photo10:
-        'Groundbreaking for the Arcadia Public Library renovation and addition, with Dr. Chang listed as a City Council member',
-      photo11: 'Dr. Chang in the Arcadia City Council chambers',
-      photo12: 'Dr. Chang at a City Council meeting table in the Arcadia City Council chambers',
-      photo13:
-        'Newspaper clipping of Dr. Chang receiving a plaque as director of the Southern California Chinese Culture Promotion Center',
-      photo14:
-        'Dr. Chang speaking at an Arcadia Chinese Association and Chinese School Lunar New Year celebration',
-      photo15:
-        'Dr. Chang speaking at a Southern California National Taiwan University Medical Alumni Association Lunar New Year celebration',
-      photo16:
-        'Newspaper clipping, "Doctor helps immigrants adjust," on Dr. Chang\'s influence in Arcadia\'s Asian community',
-      photo17:
-        'Newspaper clipping, "AAUW features noted Chinese leader," featuring Mrs. Mey Chang as a speaker on Chinese culture',
-      photo18:
-        'Dr. Chang speaking at a banquet welcoming a visiting Inner Mongolia government forestry delegation, January 1998',
-      photo19:
-        "Arcadia Chamber of Commerce plaque recognizing Dr. Chang's first term on the Arcadia City Council, 1994-1998",
-      photo20:
-        "Arcadia Chamber of Commerce plaque recognizing Dr. Chang's service as Mayor during Arcadia's Centennial Year, 2003",
-      photo21:
-        "Arcadia Chamber of Commerce plaque recognizing Dr. Chang's second term on the Arcadia City Council, 2000-2004",
-      photo22:
-        "Gavel plaque presented to Dr. Chang in recognition of his service as Mayor of Arcadia, April-July 2003",
-      heading: 'Certificates & Recognition',
-      intro:
-        "A selection of certificates and photographs from Dr. Chang's community involvement.",
-    },
-    gallery: {
-      close: 'Close',
-      previous: 'Previous photo',
-      next: 'Next photo',
-      viewer: 'Photo viewer',
-      arcadiaCredit: 'Courtesy of the Arcadia Public Library, Arcadia History Collection',
+    aboutPage: {
+      lifeLink: 'His life and civic work →',
     },
     footer: {
       hours: 'Hours',
@@ -450,45 +397,8 @@ export const translations = {
         '美國移民局對 Form I-693 有效期限的規定、為何填表說明仍寫著兩年，以及何時要與 Form I-485 一併送件。',
       validityLink: '延伸閱讀：I-693 的有效期限，以及何時送件',
     },
-    videos: {
-      heading: '影片',
-      galaHonored: '張醫師與夫人於華美博物館 2026 年歷史締造者頒獎典禮獲獎',
-      honoreeVideo: '華美博物館 2026 年歷史締造者頒獎典禮：張醫師與夫人的獲獎者介紹影片',
-      watchOnYouTube: '在 YouTube 上觀看',
-    },
-    communityPhotos: {
-      photo1: '美國國會眾議院於1988年11月4日頒發張勝雄醫師傑出成就與貢獻褒揚狀',
-      photo2:
-        '洛杉磯郡政府於1988年頒發張勝雄醫師褒揚狀，表彰其擔任 Arcadia Chinese Association 創會會長之貢獻',
-      photo3: '1988年頒發張勝雄醫師之褒揚狀',
-      photo4: '2005年南加州台南一中校友會頒發張勝雄醫師感謝狀',
-      photo5: '張醫師於1987年在僑界宴會上致詞',
-      photo6: '張醫師出席歡迎僑團首長回國致敬活動',
-      photo7: '張醫師於1989年在社區活動中頒發獎牌',
-      photo8: '張醫師於中華文化推廣中心文教育研討會上致詞',
-      photo9: '張醫師與 Arcadia 市議會出席 Arcadia 警察總部動土典禮',
-      photo10: 'Arcadia 公共圖書館擴建動土典禮看板，看板上列出張醫師為市議員之一',
-      photo11: '張醫師於 Arcadia 市議會會議室',
-      photo12: '張醫師於 Arcadia 市議會會議桌前',
-      photo13: '報紙剪報：張醫師以南加州中華文化推廣中心主任身分獲頒獎牌',
-      photo14: '張醫師於 Arcadia 華人聯誼會暨中文學校慶祝新春聯歡晚會上致詞',
-      photo15: '張醫師於南加州台大醫學院校友會慶祝新春聯歡晚會上致詞',
-      photo16: '報紙剪報〈Doctor helps immigrants adjust〉，報導張醫師對 Arcadia 亞裔社區的影響',
-      photo17: '報紙剪報〈AAUW features noted Chinese leader〉，報導張夫人 Mey Chang 主講中華文化講座',
-      photo18: '張醫師於1998年1月出席歡迎內蒙古自治區政府林業考察團訪美的宴會並致詞',
-      photo19: 'Arcadia 商會頒發獎牌，表彰張醫師首任 Arcadia 市議員任期（1994年至1998年）',
-      photo20: 'Arcadia 商會頒發獎牌，表彰張醫師於 Arcadia 建市百週年（2003年）擔任市長之貢獻',
-      photo21: 'Arcadia 商會頒發獎牌，表彰張醫師第二任 Arcadia 市議員任期（2000年至2004年）',
-      photo22: 'Arcadia 市議會頒發議事槌獎牌予張醫師，表彰其於2003年4月至7月擔任市長之貢獻',
-      heading: '獎狀與表彰',
-      intro: '精選張醫師參與社區服務期間所獲頒的獎狀，以及活動照片。',
-    },
-    gallery: {
-      close: '關閉',
-      previous: '上一張',
-      next: '下一張',
-      viewer: '照片檢視器',
-      arcadiaCredit: '照片由 Arcadia 公共圖書館提供（Arcadia History Collection）',
+    aboutPage: {
+      lifeLink: '張醫師的生平與公共服務 →',
     },
     footer: {
       hours: '門診時間',
@@ -655,45 +565,8 @@ export const translations = {
         '美国移民局对 Form I-693 有效期限的规定、为何填表说明仍写着两年，以及何时要与 Form I-485 一并送件。',
       validityLink: '延伸阅读：I-693 的有效期限，以及何时送件',
     },
-    videos: {
-      heading: '影片',
-      galaHonored: '张医师与夫人于华美博物馆 2026 年历史缔造者颁奖典礼获奖',
-      honoreeVideo: '华美博物馆 2026 年历史缔造者颁奖典礼：张医师与夫人的获奖者介绍影片',
-      watchOnYouTube: '在 YouTube 上观看',
-    },
-    communityPhotos: {
-      photo1: '美国国会众议院于1988年11月4日颁发张胜雄医师杰出成就与贡献褒扬状',
-      photo2:
-        '洛杉矶郡政府于1988年颁发张胜雄医师褒扬状，表彰其担任 Arcadia Chinese Association 创会会长之贡献',
-      photo3: '1988年颁发张胜雄医师之褒扬状',
-      photo4: '2005年南加州台南一中校友会颁发张胜雄医师感谢状',
-      photo5: '张医师于1987年在侨界宴会上致词',
-      photo6: '张医师出席欢迎侨团首长回国致敬活动',
-      photo7: '张医师于1989年在社区活动中颁发奖牌',
-      photo8: '张医师于中华文化推广中心文教育研讨会上致词',
-      photo9: '张医师与 Arcadia 市议会出席 Arcadia 警察总部动土典礼',
-      photo10: 'Arcadia 公共图书馆扩建动土典礼看板，看板上列出张医师为市议员之一',
-      photo11: '张医师于 Arcadia 市议会会议室',
-      photo12: '张医师于 Arcadia 市议会会议桌前',
-      photo13: '报纸剪报：张医师以南加州中华文化推广中心主任身分获颁奖牌',
-      photo14: '张医师于 Arcadia 华人联谊会暨中文学校庆祝新春联欢晚会上致词',
-      photo15: '张医师于南加州台大医学院校友会庆祝新春联欢晚会上致词',
-      photo16: '报纸剪报〈Doctor helps immigrants adjust〉，报导张医师对 Arcadia 亚裔社区的影响',
-      photo17: '报纸剪报〈AAUW features noted Chinese leader〉，报导张夫人 Mey Chang 主讲中华文化讲座',
-      photo18: '张医师于1998年1月出席欢迎内蒙古自治区政府林业考察团访美的宴会并致词',
-      photo19: 'Arcadia 商会颁发奖牌，表彰张医师首任 Arcadia 市议员任期（1994年至1998年）',
-      photo20: 'Arcadia 商会颁发奖牌，表彰张医师于 Arcadia 建市百周年（2003年）担任市长之贡献',
-      photo21: 'Arcadia 商会颁发奖牌，表彰张医师第二任 Arcadia 市议员任期（2000年至2004年）',
-      photo22: 'Arcadia 市议会颁发议事槌奖牌予张医师，表彰其于2003年4月至7月担任市长之贡献',
-      heading: '奖状与表彰',
-      intro: '精选张医师参与社区服务期间所获颁的奖状，以及活动照片。',
-    },
-    gallery: {
-      close: '关闭',
-      previous: '上一张',
-      next: '下一张',
-      viewer: '照片检视器',
-      arcadiaCredit: '照片由 Arcadia 公共图书馆提供（Arcadia History Collection）',
+    aboutPage: {
+      lifeLink: '张医师的生平与公共服务（繁体中文） →',
     },
     footer: {
       hours: '门诊时间',

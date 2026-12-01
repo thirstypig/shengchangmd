@@ -12,10 +12,9 @@ dist
 # on the site (public/images/dr-sheng-chang.jpg) is committed.
 src-photos/
 
-# Source photos for recognition and gallery albums. Contains 3 Arcadia Public
-# Library archive photos that must never be reproduced or committed. Only the
-# derived and resized images (public/images/recognition/*.jpg and
-# public/images/gallery/{thumb,full}/*.jpg) are committed.
+# Source photos for the recognition and gallery albums. Never commit them. The
+# derived images that used to be committed (public/images/recognition/ and
+# public/images/gallery/) moved to the sheng-chang-life repo on 2026-11-30.
 _Sheng Chang Photos/
 
 # Astro generates this directory on every dev run and build. It was
