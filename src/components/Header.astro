@@ -62,17 +62,20 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
       in the lighter weight and muted color so it reads as a subtitle without
       shrinking to unreadable small print.
 
-      Below 360px the wordmark steps down one size: at text-lg, "Sheng Chang,
-      M.D." pushed the menu button 11px past the edge of a 320px screen
-      (found by tests/e2e/mobile-layout.spec.ts, 2026-11-30).
+      Below 360px the wordmark steps down one size AND the block may shrink and
+      wrap (min-w-0, tagline allowed to wrap). At text-lg, "Sheng Chang, M.D."
+      pushed the menu button 11px past the edge of a 320px screen (found by
+      tests/e2e/mobile-layout.spec.ts, 2026-11-30). The size step alone was not
+      enough: Linux WebKit's fallback serif is wider and still overflowed by
+      10px in CI. Wrapping is what makes it font-independent; keep both.
     */}
-    <a href={homeHref} class="flex items-center gap-3 shrink-0 leading-tight">
+    <a href={homeHref} class="flex items-center gap-3 min-w-0 min-[360px]:shrink-0 leading-tight">
       <Logo {locale} size={44} />
       <span class="flex flex-col">
         <span class="max-[359px]:text-base text-lg md:text-xl font-serif font-semibold text-primary-600">
           {wordmark}
         </span>
-        <span class="text-base md:text-lg font-serif font-normal text-gray-600 whitespace-nowrap">
+        <span class="text-base md:text-lg font-serif font-normal text-gray-600 whitespace-nowrap max-[359px]:whitespace-normal">
           {tagline}
         </span>
       </span>

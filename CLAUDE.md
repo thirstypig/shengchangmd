@@ -849,7 +849,10 @@ the same PR (#104): the sticky call bar's label was `--surface` on
 every page — and is now `--on-brand-fill` (`contrast.test.ts` already checked
 that token pair; nothing checked that the component *used* it); and on every
 English page at 320px the header's menu button ended 11px past the right edge,
-fixed by stepping the wordmark down one size below 360px in `Header.astro`.
+fixed in `Header.astro` by letting the name block shrink and wrap below 360px
+(plus one size step). The size step alone passed on a Mac and still overflowed
+by 10px in CI, where Linux WebKit's fallback serif is wider: **a layout fix that
+depends on font metrics is not a fix.** Wrapping makes it font-independent.
 
 **Pull requests now get CI.** `.github/workflows/ci.yml` runs on every PR to
 `main`: typecheck, `npm test`, the build, the build-output tests and Playwright,
