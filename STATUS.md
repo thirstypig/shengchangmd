@@ -48,6 +48,8 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Two exposures remain in public git history; owner accepted the risk (todo 012).
 - Still open: Chinese share card (`og-image.png`, English-only today); hero photographs missing (owner sourcing).
 - Chinese copy is live but not yet read by a fluent reviewer.
+- Location pages (all three locales, seen live 2026-12-01): each carries two `tel:` links, one with the `+1` country code and one without; the bare form can fail for callers dialing from outside the US (e.g. overseas family, WeChat users). Not yet fixed.
+- The Chinese location pages show the street address in English. Possibly deliberate, since mail and GPS need the English form; decide before changing.
 
 ## Next phases (in order)
 1. Confirm Google indexing beyond the home page; then read Search Console performance about two weeks after.
