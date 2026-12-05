@@ -89,4 +89,31 @@ describe('internal links point at pages the build actually produced', () => {
     }
     expect(broken, `broken internal links:\n${broken.join('\n')}`).toEqual([]);
   });
+
+  // GitHub Pages serves a route directory only at its slashed URL: `/about`
+  // answers 301 -> `/about/`. Every nav and footer link was slashless until
+  // 2026-12-05 (`src/i18n/nav.ts`), so each internal link Googlebot followed
+  // from the one page it had indexed cost a redirect hop, while the sitemap
+  // and canonicals all name the slashed form. The existence check above
+  // cannot see this: `about/index.html` exists either way.
+  it('every internal link to a page directory ends with a slash (no 301 hop)', () => {
+    const redirecting: string[] = [];
+    for (const page of pages) {
+      const html = readFileSync(page, 'utf8');
+      for (const match of html.matchAll(hrefPattern)) {
+        const href = match[1];
+        if (!href.startsWith('/')) continue;
+        const clean = href.split(/[?#]/)[0];
+        if (clean === '/' || clean.endsWith('/')) continue;
+        const rel = clean.replace(/^\/+/, '');
+        // An asset or file served at its literal path is fine without a slash.
+        if (existsSync(join(DIST, rel)) && !statSync(join(DIST, rel)).isDirectory()) continue;
+        if (existsSync(join(DIST, rel, 'index.html'))) {
+          redirecting.push(`${page.replace(DIST, 'dist')} -> ${href}`);
+        }
+      }
+    }
+    const unique = [...new Set(redirecting.map((r) => r.split(' -> ')[1]))].sort();
+    expect(unique, `internal links missing a trailing slash (each is a 301):\n${unique.join('\n')}`).toEqual([]);
+  });
 });

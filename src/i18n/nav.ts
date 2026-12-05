@@ -14,10 +14,10 @@ const localePath = (locale: string, path: string) => (locale === 'en' ? path : `
 export function primaryNav(locale: string): NavItem[] {
   return [
     { label: getTranslation(locale, 'home'), href: locale === 'en' ? '/' : `/${locale}/` },
-    { label: getTranslation(locale, 'about'), href: localePath(locale, '/about') },
-    { label: getTranslation(locale, 'services'), href: localePath(locale, '/services') },
-    { label: getTranslation(locale, 'hoursLocation'), href: localePath(locale, '/location') },
-    { label: getTranslation(locale, 'contact'), href: localePath(locale, '/contact') },
+    { label: getTranslation(locale, 'about'), href: localePath(locale, '/about/') },
+    { label: getTranslation(locale, 'services'), href: localePath(locale, '/services/') },
+    { label: getTranslation(locale, 'hoursLocation'), href: localePath(locale, '/location/') },
+    { label: getTranslation(locale, 'contact'), href: localePath(locale, '/contact/') },
   ];
 }
 
@@ -26,12 +26,12 @@ export function primaryNav(locale: string): NavItem[] {
 export function footerNav(locale: string): NavItem[] {
   return [
     { label: getTranslation(locale, 'home'), href: locale === 'en' ? '/' : `/${locale}/` },
-    { label: getTranslation(locale, 'about'), href: localePath(locale, '/about') },
-    { label: getTranslation(locale, 'services'), href: localePath(locale, '/services') },
-    { label: getTranslation(locale, 'insurance'), href: localePath(locale, '/insurance') },
-    { label: getTranslation(locale, 'newPatients'), href: localePath(locale, '/new-patients') },
-    { label: getTranslation(locale, 'hoursLocation'), href: localePath(locale, '/location') },
-    { label: getTranslation(locale, 'contact'), href: localePath(locale, '/contact') },
+    { label: getTranslation(locale, 'about'), href: localePath(locale, '/about/') },
+    { label: getTranslation(locale, 'services'), href: localePath(locale, '/services/') },
+    { label: getTranslation(locale, 'insurance'), href: localePath(locale, '/insurance/') },
+    { label: getTranslation(locale, 'newPatients'), href: localePath(locale, '/new-patients/') },
+    { label: getTranslation(locale, 'hoursLocation'), href: localePath(locale, '/location/') },
+    { label: getTranslation(locale, 'contact'), href: localePath(locale, '/contact/') },
     { label: getTranslation(locale, 'footer.articles'), href: localePath(locale, '/articles/') },
   ];
 }
