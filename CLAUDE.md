@@ -737,7 +737,11 @@ again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
   the file skipped. The deploy workflow now runs it again in a post-build step
   with `REQUIRE_DIST=1`, under which a missing `dist/` fails instead of
   skipping (todo 013). A new test that reads `dist/` needs adding to that step
-  — the pre-build `npm test` will skip it
+  — the pre-build `npm test` will skip it. A second assertion (2026-12-05)
+  fails on any internal link to a page directory without a trailing slash:
+  GitHub Pages answers `/about` with a 301 to `/about/`, and the existence
+  check passes either way. `src/i18n/nav.ts` emitted 18 such links, one per
+  nav and footer entry in each locale
 - `tests/routes/gallery-unlisted.test.ts` — the personal gallery page's
   must-stay-unlinked invariant: no import of `BaseLayout`/`Header`/
   `StickyCallBar`/`WeChatQR`/`CallButton`/`Footer`, a hardcoded (not computed)
@@ -913,8 +917,14 @@ file was valid. Every check in this repo was green throughout, because they all
 assert what the site *permits* (robots meta, robots.txt, sitemap membership),
 and none can see what Google *did*. On 2026-10-16 the child sitemap was
 submitted directly and indexing requested for seven key pages (log in todo
-010). Until the Pages report shows more than one page indexed, treat every
-"live in Google" statement about a page other than `/` as unverified.
+010). **That did nothing:** on 2026-12-05 the report still showed one page,
+the child sitemap was still unread, and all seven pages were still "URL is
+unknown to Google", although a live test called them indexable. The same
+resubmit and requests were repeated that day; do not repeat them a third time.
+The next levers are outside links (the Google Business Profile website field,
+owner) or a sitemap at a new URL. Until the Pages report shows more than one
+page indexed, treat every "live in Google" statement about a page other than
+`/` as unverified.
 
 **The owner indexed them ahead of Dr. Chang's read** ("just publish Chinese and
 English now", 2026-09-22), reversing his own 2026-09-14 decision to wait. The
