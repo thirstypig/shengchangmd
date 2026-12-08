@@ -71,3 +71,63 @@ for (const locale of LOCALES) {
     await expect(main.locator('iframe')).toHaveAttribute('src', `https://www.google.com/maps?q=${q}&output=embed`);
   });
 }
+
+/*
+  A clock time must never break across lines. On 2026-12-07 the zh-hant
+  location page at 390px rendered 「上午9:00 – 下」 on one line and 「午1:00」
+  on the next: Chinese text may break between any two characters, so 下午
+  ("p.m.") was split from itself, and from its time. The hours render in about
+  seven places per locale (the footer on every page, location, hours, contact,
+  insurance, services, the I-693 page), so every one is checked, at every
+  width the layout changes at. A time is "split" if the client rects of its
+  text range sit on more than one line.
+*/
+const HOURS_PAGES = ['/', '/services/', '/immigration-medical-exam/', '/hours/', '/location/', '/contact/', '/insurance/'];
+const HOURS_WIDTHS = [320, 390, 768, 1280];
+
+/** The time tokens that must stay whole: 上午9:00 / 下午1:00, or 9:00 AM / 1:00 PM. */
+function timeTokens(locale: (typeof LOCALES)[number]): string[] {
+  const weekday = locale === 'en' ? practice.hours.weekday : getTranslation(locale, 'hoursWeekday');
+  const tokens = weekday.match(locale === 'en' ? /\d{1,2}:\d{2}\s?[AP]M/g : /[上下]午\d{1,2}:\d{2}/g) ?? [];
+  return tokens;
+}
+
+for (const locale of LOCALES) {
+  test(`${locale}: no clock time breaks across lines, on any page or width`, async ({ page }) => {
+    const tokens = timeTokens(locale);
+    expect(tokens.length, 'time tokens found in the hours string').toBe(2);
+    const splits: string[] = [];
+    let seen = 0;
+    for (const width of HOURS_WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const p of HOURS_PAGES) {
+        const path = `${prefix(locale)}${p}`;
+        await page.goto(path);
+        const found = await page.evaluate((toks) => {
+          const out: { token: string; lines: number; context: string }[] = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const text = n.textContent ?? '';
+            for (const tok of toks) {
+              for (let i = text.indexOf(tok); i !== -1; i = text.indexOf(tok, i + 1)) {
+                const r = document.createRange();
+                r.setStart(n, i);
+                r.setEnd(n, i + tok.length);
+                const rects = [...r.getClientRects()].filter((x) => x.width > 0 && x.height > 0);
+                if (rects.length === 0) continue; // not rendered (e.g. a collapsed menu)
+                const tops = rects.map((x) => Math.round(x.top));
+                const lines = new Set(tops.map((t) => Math.round(t / 4))).size;
+                out.push({ token: tok, lines, context: text.trim().slice(0, 40) });
+              }
+            }
+          }
+          return out;
+        }, tokens);
+        seen += found.length;
+        for (const f of found) if (f.lines > 1) splits.push(`${path} @${width}px: 「${f.token}」 in "${f.context}"`);
+      }
+    }
+    expect(seen, 'rendered hours times found (so this cannot pass on an empty page)').toBeGreaterThan(HOURS_PAGES.length * HOURS_WIDTHS.length);
+    expect(splits, 'times broken across lines').toEqual([]);
+  });
+}

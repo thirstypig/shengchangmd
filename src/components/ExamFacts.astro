@@ -21,7 +21,7 @@ const facts = getExamFacts(locale);
     {facts.map((f) => (
       <>
         <dt class="font-semibold text-gray-900">{f.label}</dt>
-        <dd class="sm:col-span-2 text-gray-700">{f.value}</dd>
+        <dd class={`sm:col-span-2 text-gray-700${f.key === 'hours' ? ' hours-text' : ''}`}>{f.value}</dd>
       </>
     ))}
   </dl>
