@@ -33,29 +33,32 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
 
 <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
   {/*
-    Utility bar. Text size and language are accessibility affordances, not
-    navigation — giving them their own row keeps the main bar from overflowing
-    and makes them easier to find, which matters for the older patients who
-    need them most.
-  */}
-  <div class="bg-gray-100 border-b border-gray-200">
-    {/*
-      One row at every width — `nowrap` plus horizontal scroll keeps the
-      language links and text-size buttons on the same line on a 320px phone
-      instead of stacking and eating vertical space above the fold.
-    */}
-    <div
-      class="max-w-container mx-auto px-4 md:px-6 py-1 flex items-center justify-end gap-2 sm:gap-4 flex-nowrap overflow-x-auto"
-    >
-      <FontSizeControl {locale} />
-      <LanguageSwitcher currentLocale={locale} currentPath={switcherPath ?? currentPath} />
-      <ThemeToggle {locale} />
-    </div>
-  </div>
+    One row from 1024px up: identity, navigation, the accessibility tools
+    (text size, language, theme) and the call button side by side. Below
+    1024px the same row wraps, and the tools take a full-width strip of their
+    own above the identity row, as they did before 2026-12-07 at every width.
 
-  {/* Main bar: identity, navigation, primary call to action. */}
+    The tools are rendered ONCE and moved by CSS order, not rendered twice and
+    toggled: FontSizeControl and ThemeToggle find their buttons by id, so a
+    second copy would leave one set dead.
+
+    Three layouts, by the room the English row needs (the widest locale):
+    - 1280px and up: identity | nav links | tools | call.
+    - 1024–1279px: identity | tools | call | menu button. The links live in
+      the menu, because with them the English row needs about 1,090px and
+      this band has 976px.
+    - below 1024px: the tools strip above identity | call | menu button.
+    The row is capped by max-w-container (1200px, 1,152px inside the
+    padding), so a wider screen never adds room: the 1280px layout has to fit
+    in 1,152px, which is why the call button and gaps are compact from 1024px
+    up. Measured 2026-12-07, Chromium and WebKit; before this change the
+    English nav overflowed the viewport by 164px at 768 and 42px at 900.
+
+    DOM order matches the desktop visual order (identity, nav, tools, call),
+    so keyboard focus moves left to right where most keyboard users are.
+  */}
   <div
-    class="max-w-container mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4 min-h-16"
+    class="max-w-container mx-auto px-4 md:px-6 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 lg:gap-x-3 lg:py-3 lg:min-h-16"
   >
     {/*
       Name and speciality stack, both at the same size — the speciality is set
@@ -69,13 +72,17 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
       enough: Linux WebKit's fallback serif is wider and still overflowed by
       10px in CI. Wrapping is what makes it font-independent; keep both.
     */}
-    <a href={homeHref} class="flex items-center gap-3 min-w-0 min-[360px]:shrink-0 leading-tight">
+    <a
+      href={homeHref}
+      data-header-brand
+      class="flex items-center gap-3 min-w-0 basis-0 grow lg:basis-auto lg:grow-0 lg:shrink-0 leading-tight py-3 lg:py-0"
+    >
       <Logo {locale} size={44} />
-      <span class="flex flex-col">
-        <span class="max-[359px]:text-base text-lg md:text-xl font-serif font-semibold text-primary-600">
+      <span class="flex flex-col min-w-0">
+        <span class="max-[359px]:text-base text-lg md:text-xl lg:text-lg font-serif font-semibold text-primary-600">
           {wordmark}
         </span>
-        <span class="text-base md:text-lg font-serif font-normal text-gray-600 whitespace-nowrap max-[359px]:whitespace-normal">
+        <span class="text-base md:text-lg lg:text-base font-serif font-normal text-gray-600 whitespace-nowrap max-[359px]:whitespace-normal">
           {tagline}
         </span>
       </span>
@@ -83,12 +90,47 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
 
     <Navigation {locale} {currentPath} />
 
+    {/*
+      Text size and language are accessibility affordances. Below 1024px they
+      keep a strip of their own (order-first, bleeding to the screen edges past
+      the container padding); one row at every width there — nowrap plus
+      horizontal scroll keeps them on one line on a 320px phone.
+    */}
+    <div
+      data-header-tools
+      class="order-first w-[calc(100%+2rem)] -mx-4 px-4 md:w-[calc(100%+3rem)] md:-mx-6 md:px-6 py-1 header-tools flex items-center justify-end gap-2 sm:gap-4 flex-nowrap overflow-x-auto lg:order-none lg:w-auto lg:mx-0 lg:px-0 lg:py-0 lg:overflow-visible lg:gap-2 lg:shrink-0 lg:ml-auto"
+    >
+      <FontSizeControl {locale} />
+      <LanguageSwitcher currentLocale={locale} currentPath={switcherPath ?? currentPath} />
+      <ThemeToggle {locale} />
+    </div>
+
     <div class="flex items-center gap-2 shrink-0">
       {/* On mobile the sticky bottom bar carries the call CTA, so hide it here. */}
-      <span class="hidden md:block">
-        <CallButton text={callLabel} size="base" />
+      <span class="hidden md:block" data-header-call>
+        <CallButton text={callLabel} size="base" className="lg:px-4 lg:py-2.5 lg:text-sm" />
       </span>
       <MobileNav {locale} {currentPath} />
     </div>
   </div>
 </header>
+
+<style>
+  /* The tools strip's ground and rule, below 1024px only. These are not
+     Tailwind utilities on purpose: global.css redeclares .bg-gray-100 and
+     .border-gray-200 against tokens, and those plain rules beat
+     lg:bg-transparent / lg:border-0, which left a gray panel and a stray
+     rule around the tools in the one-row desktop header (seen in a
+     screenshot, 2026-12-07). Same tokens the utilities resolved to. */
+  .header-tools {
+    background-color: var(--surface-sunken);
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 1024px) {
+    .header-tools {
+      background-color: transparent;
+      border-bottom: 0;
+    }
+  }
+</style>
