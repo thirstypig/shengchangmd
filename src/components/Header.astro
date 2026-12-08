@@ -48,6 +48,11 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
       the menu, because with them the English row needs about 1,090px and
       this band has 976px.
     - below 1024px: the tools strip above identity | call | menu button.
+      The strip WRAPS rather than scrolling: with 44px controls (2026-12-07)
+      it needs about 332px, and at 320px a nowrap, right-aligned strip pushed
+      the "−" button off the left edge, where a scroll container cannot reach
+      and no scrollWidth check can see. At 320 the theme toggle takes a second
+      line; from about 360px it is one line.
     The row is capped by max-w-container (1200px, 1,152px inside the
     padding), so a wider screen never adds room: the 1280px layout has to fit
     in 1,152px, which is why the call button and gaps are compact from 1024px
@@ -58,7 +63,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     so keyboard focus moves left to right where most keyboard users are.
   */}
   <div
-    class="max-w-container mx-auto px-4 md:px-6 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 lg:gap-x-3 lg:py-3 lg:min-h-16"
+    class="max-w-container mx-auto px-4 md:px-6 flex flex-wrap items-center justify-between gap-x-4 lg:gap-x-3 xl:gap-x-2 lg:py-3 lg:min-h-16"
   >
     {/*
       Name and speciality stack, both at the same size — the speciality is set
@@ -75,7 +80,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     <a
       href={homeHref}
       data-header-brand
-      class="flex items-center gap-3 min-w-0 basis-0 grow lg:basis-auto lg:grow-0 lg:shrink-0 leading-tight py-3 lg:py-0"
+      class="flex items-center gap-3 xl:gap-2 min-w-0 basis-0 grow lg:basis-auto lg:grow-0 lg:shrink-0 leading-tight py-3 lg:py-0"
     >
       <Logo {locale} size={44} />
       <span class="flex flex-col min-w-0">
@@ -98,7 +103,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     */}
     <div
       data-header-tools
-      class="order-first w-[calc(100%+2rem)] -mx-4 px-4 md:w-[calc(100%+3rem)] md:-mx-6 md:px-6 py-1 header-tools flex items-center justify-end gap-2 sm:gap-4 flex-nowrap overflow-x-auto lg:order-none lg:w-auto lg:mx-0 lg:px-0 lg:py-0 lg:overflow-visible lg:gap-2 lg:shrink-0 lg:ml-auto"
+      class="order-first w-[calc(100%+2rem)] -mx-4 px-4 md:w-[calc(100%+3rem)] md:-mx-6 md:px-6 py-1 header-tools flex items-center justify-end gap-2 sm:gap-4 flex-wrap lg:flex-nowrap lg:order-none lg:w-auto lg:mx-0 lg:px-0 lg:py-0 lg:overflow-visible lg:gap-2 lg:shrink-0 lg:ml-auto"
     >
       <FontSizeControl {locale} />
       <LanguageSwitcher currentLocale={locale} currentPath={switcherPath ?? currentPath} />
@@ -108,7 +113,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     <div class="flex items-center gap-2 shrink-0">
       {/* On mobile the sticky bottom bar carries the call CTA, so hide it here. */}
       <span class="hidden md:block" data-header-call>
-        <CallButton text={callLabel} variant="filled" showNumber size="base" className="lg:px-4 lg:py-2.5 lg:text-sm" />
+        <CallButton text={callLabel} variant="filled" showNumber size="base" className="lg:px-4 xl:px-3 lg:py-2.5 lg:text-sm" />
       </span>
       <MobileNav {locale} {currentPath} />
     </div>

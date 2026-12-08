@@ -605,7 +605,7 @@ npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
 npm test                             # 303 vitest tests (internal-links-exist's 3 skip with no dist/)
-npm run test:e2e                     # 136 Playwright tests (68 x chromium, webkit) against dist/; build first
+npm run test:e2e                     # 148 Playwright tests (74 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -813,7 +813,7 @@ correct in source
 
 ### Playwright (browser) tests
 
-Six spec files under `tests/e2e/`, 68 tests per browser, run in Chromium and
+Six spec files under `tests/e2e/`, 74 tests per browser, run in Chromium and
 WebKit (82 total) with `npm run test:e2e`. They load the **built** site through
 `astro preview` on port 3121 (`playwright.config.ts`), so build first with
 `ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
@@ -864,7 +864,27 @@ phone width. They assert DOM state and computed styles, never screenshots.
   weakest control on the page; a desktop tel: link can't be tapped, so the
   number must be readable). It trades the ghost's AAA 8.2:1 for AA 5.7:1, and
   the owner was told that first. Its accessible name still starts with
-  `header.callLabel`. Other CallButton callers stay ghost
+  `header.callLabel`. Other CallButton callers stay ghost. Below 1280 every
+  header control (text size, theme, language, menu, call) is at least 44x44
+  and on screen — WCAG 2.5.5 AAA; they were 32/40px, sized against a "24px
+  AAA minimum" that is really AA (2.5.8). From 1280 they stay compact, by the
+  owner's choice (2026-12-07): visible links + 44px tools + the number button
+  do not fit the 1,152px row in ANY font (49px over on macOS, off screen in
+  CI's Linux WebKit). From 1280 the spec checks every control sits inside the
+  header ROW, not just the viewport. Two traps from that change:
+  **`scrollWidth` cannot see leftward overflow** (the first 44px build pushed
+  "−" off the left edge at 320 and the overflow check passed; the tools strip
+  now wraps below 1024px), and **a viewport check cannot see a row overrun**
+  that still fits on screen, which is why the 49px went unnoticed on a Mac.
+  **The row wraps instead of overflowing** (no `lg:flex-nowrap`): #109 made
+  it nowrap, and the site's own A+ control (125%, 150%) then overran it by
+  227–463px and scrolled the page sideways up to 387px at 1280 — the control
+  built for older patients broke the layout for them, and every test ran at
+  100% only. At 100% it is still one row; at 125/150% it becomes two. The
+  spec checks all three text sizes at 1024/1280/1440. To keep one row at 100%
+  in CI's wide Linux fonts, ≥1280 trims spacing (nav gap and tracking, row
+  gap, language-link padding, call padding) and hides the call icon; slack
+  measured 2026-12-07 ~90px on macOS, ~40px with a Verdana stand-in for CI
 
 **A known local flake:** under the full suite, `page.goto` occasionally fails
 with `net::ERR_ABORTED` against `astro preview` (seen 2026-12-07, 1–3 tests a

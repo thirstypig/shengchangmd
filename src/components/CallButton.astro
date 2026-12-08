@@ -46,7 +46,7 @@ const phoneUrl = practice.phoneHref;
   {
     showNumber ? (
       <>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="call-button-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -122,6 +122,15 @@ const phoneUrl = practice.phoneHref;
     gap: 0.5em;
     letter-spacing: 0.02em;
     white-space: nowrap;
+  }
+
+  /* From 1280px the one-row header has no room for the icon: with it, the
+     row overran by 52px in CI's Linux fonts. The number is what a desktop
+     visitor needs. */
+  @media (min-width: 1280px) {
+    .call-button-icon {
+      display: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
