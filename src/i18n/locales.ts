@@ -441,7 +441,8 @@ export const translations = {
       home: '回到首頁',
       call: '致電診所',
     },
-    hoursWeekday: '週一至週五 上午9:00 – 下午1:00',
+    // \u00a0 and \u2060 keep the range on one line (why: practice.ts hours.weekday).
+    hoursWeekday: '週一至週五 上午9:00\u00a0–\u2060\u00a0下午1:00',
     hoursWeekend: '週六、週日休診',
     logoAlt: '張勝雄醫師 — 首頁',
     home: '首頁',
@@ -609,7 +610,8 @@ export const translations = {
       home: '回到首页',
       call: '致电诊所',
     },
-    hoursWeekday: '周一至周五 上午9:00 – 下午1:00',
+    // \u00a0 and \u2060 keep the range on one line (why: practice.ts hours.weekday).
+    hoursWeekday: '周一至周五 上午9:00\u00a0–\u2060\u00a0下午1:00',
     hoursWeekend: '周六、周日休诊',
     logoAlt: '张胜雄医师 — 首页',
     home: '首页',
