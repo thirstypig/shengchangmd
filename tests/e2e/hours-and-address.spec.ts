@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { practice } from '../../src/data/practice';
 import { getTranslation } from '../../src/i18n/locales';
-import { LOCALES, prefix } from './helpers';
+import { LOCALES, prefix, setTheme, freezeTransitions, contrastOf, resolveToken } from './helpers';
 
 /*
   Flow 2: find the hours and the address. Every fact is read from practice.ts
@@ -153,4 +153,37 @@ for (const locale of LOCALES) {
     expect(range, 'range read from the hours string').toMatch(/–/);
     expect(await measure(page, locale, [range]), 'hours range broken across lines').toEqual([]);
   });
+}
+
+// Design review, 2026-12-07: /location/ at desktop width showed three filled
+// red buttons (the header's number, Google directions, and the full-hours
+// link), so none read as the primary action. The hours link is an outline
+// now, like the site's other secondary links, and stays legible at rest and
+// on hover in both themes.
+for (const locale of LOCALES) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`${locale} ${theme}: /location/'s full-hours link is an outline, legible at rest and on hover`, async ({ page }) => {
+      await setTheme(page, theme);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`${prefix(locale)}/location/`);
+      await freezeTransitions(page);
+      const link = page.locator('main a.hours-link');
+      await expect(link).toHaveAttribute('href', `${prefix(locale)}/hours/`);
+      const style = await link.evaluate((el) => {
+        const c = getComputedStyle(el);
+        return { bg: c.backgroundColor, color: c.color, border: c.borderTopColor, width: c.borderTopWidth };
+      });
+      expect(style.bg, 'background at rest').toBe('rgba(0, 0, 0, 0)');
+      const brand = await resolveToken(page, '--brand');
+      expect(style.color, 'label').toBe(brand);
+      expect(style.border, 'border').toBe(brand);
+      expect(style.width, 'border width').not.toBe('0px');
+      const AA = 4.5;
+      const rest = await contrastOf(link);
+      expect(rest.ratio, `at rest: ${rest.fg} on ${rest.bg.join(' / ')}`).toBeGreaterThanOrEqual(AA);
+      await link.hover();
+      const hover = await contrastOf(link);
+      expect(hover.ratio, `on hover: ${hover.fg} on ${hover.bg.join(' / ')}`).toBeGreaterThanOrEqual(AA);
+    });
+  }
 }

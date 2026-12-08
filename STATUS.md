@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- 2026-12-08: the location page's "View Full Hours" / 查看完整門診時間 link is an outline instead of a third filled red button, so the call and directions read as the main actions.
 - 2026-12-08: fixed phones scrolling sideways when the A+ text control is at 125% or 150% (six pages, up to 83px: hero headings, the About certification cards, services call buttons, the contact email). The home hero's call button is now filled, matching the header's.
 - 2026-12-08: the office hours range (上午9:00 – 下午1:00 / 9:00 AM – 1:00 PM) no longer breaks at the dash on phones, in all three languages; on the location page the label sits above the hours below 480px.
 - 2026-12-07: fixed the desktop header breaking at larger text: with A+ at 125% or 150% the page scrolled sideways (157–387px at 1280) since the one-row header (#109) shipped earlier the same day. The header now wraps to two rows at large text and stays one row at normal size.
