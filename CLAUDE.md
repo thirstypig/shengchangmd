@@ -605,7 +605,7 @@ npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
 npm test                             # 303 vitest tests (internal-links-exist's 3 skip with no dist/)
-npm run test:e2e                     # 172 Playwright tests (86 x chromium, webkit) against dist/; build first
+npm run test:e2e                     # 184 Playwright tests (92 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -813,8 +813,8 @@ correct in source
 
 ### Playwright (browser) tests
 
-Six spec files under `tests/e2e/`, 86 tests per browser, run in Chromium and
-WebKit (172 total) with `npm run test:e2e`. They load the **built** site through
+Six spec files under `tests/e2e/`, 92 tests per browser, run in Chromium and
+WebKit (184 total) with `npm run test:e2e`. They load the **built** site through
 `astro preview` on port 3121 (`playwright.config.ts`), so build first with
 `ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
 runners never pick up each other's files. Every check below is one that no
@@ -831,7 +831,9 @@ phone width. They assert DOM state and computed styles, never screenshots.
 - `hours-and-address.spec.ts` — `/hours/` and `/location/` in all three locales
   show the hours and address as `practice.ts` and `locales.ts` give them, the
   Google and Apple directions links and the map embed are built from
-  `practice.address`, and the hand-written Chinese hours strings state the same
+  `practice.address`, the full-hours link on `/location/` is an outline (not a
+  third filled button; design review 2026-12-07) legible at rest and on hover
+  in both themes, and the hand-written Chinese hours strings state the same
   clock times as `practice.hours.opens`/`closes`, and that no clock time
   (上午9:00, 下午1:00, 9:00 AM, 1:00 PM) breaks across lines on any of the seven
   pages that show the hours, at 320/390/768/1280. Seventeen did until
