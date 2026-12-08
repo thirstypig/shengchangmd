@@ -28,7 +28,7 @@ const sizeClasses = {
   lg: 'px-10 py-5 text-lg',
 };
 
-const phoneUrl = `tel:+1${practice.phone.replace(/\D/g, '')}`;
+const phoneUrl = practice.phoneHref;
 ---
 
 <a href={phoneUrl} class={`call-button call-button-${variant} ${sizeClasses[size]} ${className}`}>

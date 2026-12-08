@@ -51,7 +51,7 @@ const breadcrumbs = [
           請留意，移民體檢、公民入籍考試豁免醫療評估報告及醫療法律報告，通常不在健康保險的給付範圍內，因為這些屬於行政用途而非治療。來電時請一併詢問，我們會告知您本次就診的費用。
         </p>
         <p class="note">
-          <strong>來電時請備妥您的保險卡。</strong> 診所電話：<a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`}>{practice.phone}</a>。
+          <strong>來電時請備妥您的保險卡。</strong> 診所電話：<a href={practice.phoneHref}>{practice.phone}</a>。
         </p>
         {/*
           A fabricated carrier list and three invented payment claims stood in
@@ -72,7 +72,7 @@ const breadcrumbs = [
           <p>
             就診前請先來電本診所，我們會為您確認保險給付、自付額，以及是否需要事前授權。
           </p>
-          <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button">
+          <a href={practice.phoneHref} class="cta-button">
             來電確認給付
           </a>
         </div>
@@ -113,7 +113,7 @@ const breadcrumbs = [
         */}
         歡迎來電，我們會與您說明保險給付、帳單與就診費用。
       </p>
-      <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button-large">
+      <a href={practice.phoneHref} class="cta-button-large">
         立即致電我們
       </a>
       <p class="contact-info">

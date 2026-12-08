@@ -51,7 +51,7 @@ const breadcrumbs = [
           请留意，移民体检、公民入籍考试豁免医疗评估报告及医疗法律报告，通常不在健康保险的给付范围内，因为这些属于行政用途而非治疗。来电时请一并询问，我们会告知您本次就诊的费用。
         </p>
         <p class="note">
-          <strong>来电时请备妥您的保险卡。</strong> 诊所电话：<a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`}>{practice.phone}</a>。
+          <strong>来电时请备妥您的保险卡。</strong> 诊所电话：<a href={practice.phoneHref}>{practice.phone}</a>。
         </p>
         {/*
           A fabricated carrier list and three invented payment claims stood in
@@ -72,7 +72,7 @@ const breadcrumbs = [
           <p>
             就诊前请先来电本诊所，我们会为您确认保险给付、自付额，以及是否需要事前授权。
           </p>
-          <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button">
+          <a href={practice.phoneHref} class="cta-button">
             来电确认给付
           </a>
         </div>
@@ -107,7 +107,7 @@ const breadcrumbs = [
         {/* Removed an unsupplied staff-competence claim — see zh-hant/insurance.astro. */}
         欢迎来电，我们会与您说明保险给付、账单与就诊费用。
       </p>
-      <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button-large">
+      <a href={practice.phoneHref} class="cta-button-large">
         立即致电我们
       </a>
       <p class="contact-info">

@@ -1,6 +1,6 @@
 # STATUS — shengchangmd
 
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-07
 
 ## One-line description
 Trilingual (English, Traditional Chinese, Simplified Chinese) static website for the family medicine practice of Sheng Chang, M.D., in San Gabriel, CA.
@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- 2026-12-07: Every `tel:` link now carries the +1 country code. 17 links on 11 pages (insurance, new-patients, location, accessibility, privacy, in each locale) were built inline without it, so they could fail for callers dialing from abroad; all 27 now read the derived `practice.phoneHref`, and a test fails on any `tel:` outside `practice.ts`. The Chinese location pages keep the English address (mail and GPS need it) under a one-line Chinese note saying so. README's stale "Chinese locales are noindex" line corrected.
 - Internal links end with a slash (2026-12-05): the nav and footer linked `/about`, `/services`, `/location`, `/contact`, `/insurance` and `/new-patients` (18 links across three locales), and GitHub Pages answered each with a 301 to the slashed URL. Now slashed at the source (`src/i18n/nav.ts`); a build-output test fails on any internal link that redirects.
 - Branch protection (2026-12-01): `main` is protected by a GitHub ruleset: a pull request with a green `check` is required, force-pushes and deletion are blocked, and no one can bypass it, admins included.
 - Browser tests (2026-11-30): first Playwright suite, 82 tests (41 each in Chromium and WebKit) covering calling the practice (tel: links and contrast at rest and hover, both themes), hours and address, the language switcher on every built page, the theme toggle and `--brand-fill` surfaces, and phone-width layout. Runs in deploy and in a new pull-request CI workflow. Its first run found two production defects, both fixed in the same PR: the sticky call bar's label was 3.06:1 in dark mode, and the English header overflowed by 11px at 320px.
@@ -44,13 +45,10 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Open question for Dr. Chang: is there a minimum age for children's I-693 exams? None is published.
 - Values in `src/data/practice.ts` unchanged since the initial scaffold (NPI, school, 1967, ABFM 1978) should each be checked against an owner confirmation; the scaffold's ABFM "2026" turned out to be invented (fixed 2026-11-12).
 - Google index: still only the home page indexed (Search Console, read 2026-12-05; report dated 11-29). Child `sitemap-0.xml` still "Couldn't fetch" and unread since 10-16; the seven pages requested on 10-16 are all still "URL is unknown to Google", so that fix did nothing. A live test says the pages are crawlable and indexable, and the live sitemaps and robots.txt are valid. Both sitemaps resubmitted and the same seven pages requested again on 2026-12-05; recheck around 12-19. If nothing has changed by then, try different levers instead of a third resubmit: outside links (Google Business Profile website field, owner) or a sitemap at a new URL.
-- README still says both Chinese locales are `noindex`, contradicting CLAUDE.md and the 2026-09-22 change.
 - Third-party listings contradict site facts (todo 009); owner handles offline.
 - Two exposures remain in public git history; owner accepted the risk (todo 012).
 - Still open: Chinese share card (`og-image.png`, English-only today); hero photographs missing (owner sourcing).
 - Chinese copy is live but not yet read by a fluent reviewer.
-- Location pages (all three locales, seen live 2026-12-01): each carries two `tel:` links, one with the `+1` country code and one without; the bare form can fail for callers dialing from outside the US (e.g. overseas family, WeChat users). Not yet fixed.
-- The Chinese location pages show the street address in English. Possibly deliberate, since mail and GPS need the English form; decide before changing.
 
 ## Next phases (in order)
 1. Confirm Google indexing beyond the home page; then read Search Console performance about two weeks after.
@@ -59,6 +57,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 4. Deferred: Spanish/Vietnamese pages (needs fluent reviewer), attorney referral page.
 
 ## Decisions changed recently
+- The Chinese location pages keep the street address in English, with a short Chinese note that it is for navigation and mail (2026-12-07). Why: a translated street name would be an invented fact, and mail, GPS and ride apps need the English form.
 - Branch protection on `main` has no bypass, not even for admins (2026-12-01). Why: agents act through the owner's GitHub account, so an admin bypass would let them push to `main` too. Emergency path: switch the ruleset off in Settings → Rules.
 - Civic history, recognition photos, videos and family gallery moved off the practice site to life.shengchangmd.com (2026-11-30); the recognition-photo admin page spec is superseded by that repo's archive editor.
 - Chinese pages switched from `noindex` to indexed (2026-09-22), ahead of the owner's review.

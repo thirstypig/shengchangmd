@@ -6,18 +6,19 @@ Static website for a family medicine practice in San Gabriel, California.
 deployed to GitHub Pages on every push to `main`.
 
 The site is trilingual: English, Traditional Chinese (`zh-hant`) and Simplified
-Chinese (`zh-hans`). **Both Chinese locales are currently `noindex`**, pending
-review by a fluent reader — see `reviewed` in `src/i18n/locales.ts`, which
-controls both the robots meta tag and sitemap membership so a page can never be
-listed and de-indexed at the same time.
+Chinese (`zh-hans`). **All three locales are indexable.** The Chinese ones have
+been since 2026-09-22, at the owner's decision, ahead of a fluent reader's
+review. `reviewed` in `src/i18n/locales.ts` controls both the robots meta tag
+and sitemap membership, so a page can never be listed and de-indexed at the
+same time.
 
 ## Setup
 
 ```bash
 npm install
 npm run dev                          # http://localhost:3120
-npm test                             # 208 tests
-ALLOW_INDEXING=true npm run build    # 27 pages
+npm test                             # 300 tests (+1 file that skips without dist/)
+ALLOW_INDEXING=true npm run build    # 44 pages
 ```
 
 **`npm run build` on its own fails locally, and that is expected.**

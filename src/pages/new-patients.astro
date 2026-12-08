@@ -47,9 +47,9 @@ const breadcrumbs = [
         </ul>
         <h3>How to Schedule</h3>
         <p>
-          Call our office at <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`}>{practice.phone}</a> during business hours to schedule your appointment. Our staff will answer any questions you have about insurance, appointment availability, and what to bring on your first visit.
+          Call our office at <a href={practice.phoneHref}>{practice.phone}</a> during business hours to schedule your appointment. Our staff will answer any questions you have about insurance, appointment availability, and what to bring on your first visit.
         </p>
-        <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button">
+        <a href={practice.phoneHref} class="cta-button">
           Call to Schedule
         </a>
       </div>

@@ -30,7 +30,7 @@ const t = {
   aria: getTranslation(locale, 'stickyCall.aria').replace('{phone}', practice.phone),
 };
 
-const phoneUrl = `tel:+1${practice.phone.replace(/\D/g, '')}`;
+const phoneUrl = practice.phoneHref;
 ---
 
 <div class="sticky-call-bar md:hidden">
