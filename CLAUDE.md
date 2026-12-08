@@ -938,3 +938,112 @@ nothing downstream holds it back.
 ## Status file
 
 STATUS.md is read by Jimmy's claude.ai assistant as the source of truth. Whenever a change affects scope, stack, hosting, URLs, shipped features, open bugs, or next phases, update STATUS.md and its Last updated date in the SAME commit.
+
+## Status handoff
+
+At the end of every session where anything changed (code, decisions, or plans), update STATUS.md: bump Last updated, rewrite the TL;DR, move finished items to Shipped recently, and refresh In progress / Next up / Needs Jimmy. Commit it with the session's other changes and push. Never put secrets, API keys, env values, passwords, or client/patient personal details in STATUS.md. Assume this file is public.
+
+## Vibe Coding Playbook (added 2026-11-30)
+
+Everything above this heading is authoritative and unchanged. These sections
+add to it. Where a playbook rule conflicts with a project rule above, the
+project rule wins, and a "Project rule above takes precedence" note says why.
+
+### Project
+
+- Astro 5 static site, Tailwind v4 via `@tailwindcss/vite`, TypeScript,
+  trilingual (`en`, `zh-hant`, `zh-hans`). No server and no database. Deployed
+  to GitHub Pages by `.github/workflows/deploy.yml`.
+- Run: `npm install`, then `npm run dev` (http://localhost:3120).
+- Build as CI does: `ALLOW_INDEXING=true npm run build` (postbuild runs
+  `verify-css` and `verify-build`). Plain `npm run build` fails locally by
+  design; see Setup above.
+- Tests: `npx tsc --noEmit`, then `npm test` (vitest). `internal-links-exist`
+  needs `dist/`; run it after a build with `REQUIRE_DIST=1`.
+- Browser tests: `@playwright/test` (Chromium and WebKit) since PR #104, run by
+  `ci.yml` on pull requests and by `deploy.yml` before upload, so a red test
+  blocks the deploy. See the Playwright section above.
+
+### Communication rules
+
+- End every task with a summary of 5 lines or fewer: what changed, what was
+  tested and how, what is NOT tested, risks, and decisions needed from me.
+  - Project rule above takes precedence: "Reporting: be brutally honest". The
+    summary leads with what is broken, missing or unverified, and never restates
+    a tool's or subagent's success claim as fact.
+- Don't dump long logs or full files unless I ask.
+- When you need my input, ALWAYS use the AskUserQuestion tool. Never ask
+  open-ended questions in chat.
+  - Project rule above takes precedence where it says not to ask: items marked
+    "do not re-raise" or "do not re-ask" (the Ph.D., the I-693 specifics, the
+    ABP wording, Dr. Chang's review, external listings, indexing) stay closed.
+- Before any non-trivial change, state your assumptions in one line. Ask first
+  if a wrong guess would waste real time.
+- Start bigger tasks in plan mode.
+
+### Testing rules
+
+- Before building a feature, turn each acceptance criterion in the spec into a
+  test, and show me the test list first.
+- Tests must fail before the feature exists and pass after it's built. (This
+  matches "Every test here was verified by making it fail" above.)
+- Never edit a test just to make it pass without telling me why.
+- Every user-facing feature or page change needs a Playwright check of its main
+  flow, in both themes and in all three locales where the page exists.
+  - Project rule above takes precedence: "Deliberately narrow. Every test
+    prevents a regression that has actually happened here." Add an automated
+    Playwright spec when the flow can regress; otherwise a manual browser pass,
+    reported as such and not as an automated test.
+- Run the full test suite (`npx tsc --noEmit`, `npm test`,
+  `ALLOW_INDEXING=true npm run build`) and show me the results before saying a
+  task is done.
+
+### Architecture rules
+
+Adapted for Astro, a file-routed framework. See `docs/decisions.md`.
+
+- Route files stay where Astro's router needs them, under `src/pages/` and its
+  `zh-hant/` and `zh-hans/` forks. **Never move a route file** to satisfy a
+  module rule. Route files stay thin.
+- Feature logic lives in `src/features/<name>/` or in components
+  (`src/components/`) and data modules (`src/data/`), with its own tests under
+  `tests/`.
+- Never import from another feature's internals, only from its public
+  `index.ts`.
+- Shared code goes in the existing shared places: `src/components/`,
+  `src/layouts/`, `src/data/practice.ts`, `src/i18n/locales.ts`.
+  - Project rule above takes precedence: a feature module must never hold its
+    own copy of a practice fact or its own translation map. Facts stay in
+    `practice.ts` and copy stays in `locales.ts` ("Do not start a second one").
+- Ask me before changing anything outside the current feature.
+- New features get a new module, not more code added to an existing one.
+
+### Workflow rules
+
+- Commit after every working step with a clear message.
+  - Project rule above takes precedence: commits go on a feature branch and
+    reach `main` only through a PR. Never commit or push to `main` directly.
+- Before finishing, list the files you touched and what else could be affected.
+  For copy, that includes the other two locales and `JsonLd.astro`.
+- Never put secrets in code. Use `.env`, and make sure it's in `.gitignore`
+  (it is). `SCHEDULE_PASSPHRASE` is read from the environment only.
+- Add logging to new features.
+  - This is a static site with no server, so there is no runtime log to write
+    to. "Logging" here means build-time output from `scripts/verify-*.mjs` and
+    test failures. Do not add client-side `console` calls or a third-party
+    error reporter without asking; see `docs/setup-plan.md`.
+- Read `docs/decisions.md` before changing architecture, and add a line for each
+  new decision.
+
+### Second-opinion review
+
+- When I ask for a review, review as if you didn't write the code. Report only
+  bugs, security holes, or data-loss risks, each tied to a spec requirement or a
+  failing test. No style nitpicks.
+  - On this site a wrong or invented fact, an English string on a Chinese page,
+    or a theme-contrast failure counts as a bug.
+- External reviewers (like Codex) are read-only. Only Claude Code edits code.
+
+### Lessons learned
+
+- 2026-11-30: Asked an open-ended question in chat instead of using AskUserQuestion. Every question goes through the tool.
