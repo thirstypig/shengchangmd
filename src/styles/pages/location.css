@@ -131,6 +131,14 @@
   margin: 0;
 }
 
+/* Chinese pages only: says why the address stays in English (mail and GPS need it). */
+.address-note {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0.25rem 0 0;
+}
+
 .hours-link-box {
   text-align: center;
 }

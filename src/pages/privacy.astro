@@ -11,7 +11,7 @@ const breadcrumbs = [
   { label: 'Privacy Policy', href: '/privacy/' },
 ];
 
-const telHref = `tel:${practice.phone.replace(/[^\d]/g, '')}`;
+const telHref = practice.phoneHref;
 ---
 
 <BaseLayout

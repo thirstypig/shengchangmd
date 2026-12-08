@@ -50,7 +50,7 @@ const breadcrumbs = [
               {/* 通过 = "to pass" in Taiwan usage; see zh-hant/contact.astro. */}
               来电是最快的联络方式。我们很乐意回答您的问题并为您安排预约。
             </p>
-            <a href={`tel:+1${practice.phone.replace(/\D/g, '')}`} class="inline-block">
+            <a href={practice.phoneHref} class="inline-block">
               <div class="text-2xl md:text-3xl font-bold text-primary-600 hover:text-primary-700 transition-colors mb-6">
                 {practice.phone}
               </div>
@@ -103,7 +103,7 @@ const breadcrumbs = [
 
           <div class="space-y-4">
             <a
-              href={`tel:+1${practice.phone.replace(/\D/g, '')}`}
+              href={practice.phoneHref}
               class="block w-full text-center px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-lg transition-colors"
             >
               致电 {practice.phone}

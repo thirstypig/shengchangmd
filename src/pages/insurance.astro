@@ -56,7 +56,7 @@ const breadcrumbs = [
         </p>
         <p class="note">
           <strong>Please have your insurance card to hand when you call.</strong>
-          Reach the office at <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`}>{practice.phone}</a>.
+          Reach the office at <a href={practice.phoneHref}>{practice.phone}</a>.
         </p>
         {/*
           A list of eight named carriers stood here — Medicare, Medicaid, Blue
@@ -93,7 +93,7 @@ const breadcrumbs = [
           <p>
             Before your appointment, please contact our office to verify your insurance benefits, deductibles, and any required authorizations.
           </p>
-          <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button">
+          <a href={practice.phoneHref} class="cta-button">
             Call to Verify Coverage
           </a>
         </div>
@@ -140,7 +140,7 @@ const breadcrumbs = [
       <p>
         Call the office and we will talk through coverage, billing and what your visit will cost.
       </p>
-      <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="cta-button-large">
+      <a href={practice.phoneHref} class="cta-button-large">
         Call Us Today
       </a>
       <p class="contact-info">

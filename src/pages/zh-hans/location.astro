@@ -62,7 +62,7 @@ const breadcrumbs = [
           <h2>联络我们</h2>
           <div class="contact-item">
             <span class="label">电话</span>
-            <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="contact-link">
+            <a href={practice.phoneHref} class="contact-link">
               {practice.phone}
             </a>
           </div>
@@ -71,6 +71,7 @@ const breadcrumbs = [
             <p class="address-text">
               {practice.address}
             </p>
+            <p class="address-note">英文地址供导航与邮寄使用。</p>
           </div>
         </div>
 

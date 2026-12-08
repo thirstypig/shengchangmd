@@ -110,6 +110,15 @@ describe('practice data is not restated anywhere in src/', () => {
     });
     expect(offenders.map(rel)).toEqual([]);
   });
+  it('no file other than practice.ts builds a tel: link', () => {
+    // Shipped: 17 tel: links on 11 pages each built their own href from the
+    // digits and dropped the +1, so they failed for callers dialing from
+    // abroad, while the header, footer and contact page had it right.
+    // Every tel: link must be practice.phoneHref.
+    const offenders = FILES.filter((f) => rel(f) !== DATA_FILE && /tel:/.test(code(f)));
+    expect(offenders.map(rel)).toEqual([]);
+    expect(practice.phoneHref).toMatch(/^tel:\+1\d{10}$/);
+  });
 });
 
 describe('map URLs are derived, never hardcoded', () => {

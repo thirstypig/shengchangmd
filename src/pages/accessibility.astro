@@ -11,7 +11,7 @@ const breadcrumbs = [
   { label: 'Accessibility Statement', href: '/accessibility/' },
 ];
 
-const telHref = `tel:${practice.phone.replace(/[^\d]/g, '')}`;
+const telHref = practice.phoneHref;
 ---
 
 <BaseLayout

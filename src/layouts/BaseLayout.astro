@@ -223,7 +223,7 @@ const ogAlternates = ogLocaleAlternates(locale, canonicalUrl, pageFiles);
             </dd>
             <dt>{t('footer.phone')}</dt>
             <dd>
-              <a href={`tel:+1${practice.phone.replace(/\D/g, '')}`}>
+              <a href={practice.phoneHref}>
                 {practice.phone}
               </a>
             </dd>

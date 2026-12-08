@@ -68,6 +68,12 @@ export interface PracticeInfo {
   address: string;
   addressParts: AddressParts;
   phone: string;
+  /**
+   * Derived from `phone`. Always carries the +1 country code, so the link
+   * also dials from outside the US (overseas family, WeChat callers). Every
+   * `tel:` link on the site uses this; never build one inline.
+   */
+  phoneHref: string;
   email: string;
   /** WeChat ID (add-friend search / QR-scan handle), used in WeChatQR.astro and contact.astro. */
   wechatId: string;
@@ -182,6 +188,7 @@ const hoursCloses = '13:00';
   that becoming two hand-maintained copies of the same name.
 */
 const doctorBaseName = 'Sheng Chang';
+const phone = '(626) 573-0055';
 
 export const practice: PracticeInfo = {
   doctorName: `${doctorBaseName}, M.D., Ph.D.`,
@@ -193,7 +200,8 @@ export const practice: PracticeInfo = {
   npi: '1871589903',
   address: `${addressParts.street}, ${addressParts.locality}, ${addressParts.region} ${addressParts.postalCode}`,
   addressParts,
-  phone: '(626) 573-0055',
+  phone,
+  phoneHref: `tel:+1${phone.replace(/\D/g, '')}`,
   email: 'shengchangmd@gmail.com',
   wechatId: 'shengchangmd',
   hours: {

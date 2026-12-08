@@ -57,7 +57,7 @@ const appleDirectionsUrl = `https://maps.apple.com/?daddr=${addressQuery}`;
           <h2>Contact Us</h2>
           <div class="contact-item">
             <span class="label">Phone</span>
-            <a href={`tel:${practice.phone.replace(/[^\d]/g, '')}`} class="contact-link">
+            <a href={practice.phoneHref} class="contact-link">
               {practice.phone}
             </a>
           </div>
