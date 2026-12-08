@@ -605,7 +605,7 @@ npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
 npm test                             # 303 vitest tests (internal-links-exist's 3 skip with no dist/)
-npm run test:e2e                     # 124 Playwright tests (62 x chromium, webkit) against dist/; build first
+npm run test:e2e                     # 136 Playwright tests (68 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -813,7 +813,7 @@ correct in source
 
 ### Playwright (browser) tests
 
-Six spec files under `tests/e2e/`, 62 tests per browser, run in Chromium and
+Six spec files under `tests/e2e/`, 68 tests per browser, run in Chromium and
 WebKit (82 total) with `npm run test:e2e`. They load the **built** site through
 `astro preview` on port 3121 (`playwright.config.ts`), so build first with
 `ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
@@ -858,7 +858,13 @@ phone width. They assert DOM state and computed styles, never screenshots.
   12px; hit-testable, because the collapsed mobile menu keeps a box), and no
   page scrolls sideways at 768, 900 or 1024. Production overflowed by 164px at
   768 and 42px at 900 before #109 (2026-12-07). Between 1024 and 1279 the nav
-  links sit in the ☰ menu, by the owner's choice
+  links sit in the ☰ menu, by the owner's choice. From 768px up the header's
+  call button is FILLED with `--brand-fill` and shows a phone icon and the
+  number (owner, 2026-12-07, after a design review called the outline the
+  weakest control on the page; a desktop tel: link can't be tapped, so the
+  number must be readable). It trades the ghost's AAA 8.2:1 for AA 5.7:1, and
+  the owner was told that first. Its accessible name still starts with
+  `header.callLabel`. Other CallButton callers stay ghost
 
 **A known local flake:** under the full suite, `page.goto` occasionally fails
 with `net::ERR_ABORTED` against `astro preview` (seen 2026-12-07, 1–3 tests a

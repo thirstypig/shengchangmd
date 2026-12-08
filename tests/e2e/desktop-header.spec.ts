@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LOCALES, prefix } from './helpers';
+import { practice } from '../../src/data/practice';
+import { getTranslation } from '../../src/i18n/locales';
+import { LOCALES, prefix, setTheme, resolveToken } from './helpers';
 
 /*
   Owner, 2026-12-07: one row of buttons in the header, not two.
@@ -47,6 +49,34 @@ for (const locale of LOCALES) {
       await page.goto(`${prefix(locale)}/`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
+
+/*
+  Owner, 2026-12-07 (from the design review): the header's Call Now is a FILLED
+  button showing the phone number from 768px up. It had been an outline, the
+  weakest-looking control on the page, and on a desktop a tel: link can't be
+  tapped, so the number has to be readable to be dialed. It fills with
+  --brand-fill (which does not invert) in both themes, and its accessible name
+  still starts with the localized call label.
+*/
+for (const locale of LOCALES) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`${locale} ${theme}: the header call button is filled and shows the number`, async ({ page }) => {
+      await setTheme(page, theme);
+      for (const width of [768, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(`${prefix(locale)}/`);
+        const link = page.locator('[data-header-call] a');
+        await expect(link, `@${width}`).toBeVisible();
+        await expect(link, `@${width}`).toHaveAttribute('href', practice.phoneHref);
+        await expect(link, `@${width}`).toContainText(practice.phone);
+        const name = await link.evaluate((el) => el.getAttribute('aria-label') ?? el.textContent ?? '');
+        expect(name.startsWith(getTranslation(locale, 'header.callLabel')), `@${width} accessible name: ${name}`).toBe(true);
+        const bg = await link.evaluate((el) => getComputedStyle(el).backgroundColor);
+        expect(bg, `@${width} background`).toBe(await resolveToken(page, '--brand-fill'));
+      }
     });
   }
 }
