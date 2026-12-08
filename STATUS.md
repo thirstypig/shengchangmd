@@ -58,6 +58,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Two exposures remain in public git history; owner accepted the risk (todo 012).
 - Still open: Chinese share card (`og-image.png`, English-only today); hero photographs missing (owner sourcing).
 - Chinese copy is live but not yet read by a fluent reviewer.
+- With A+ at 150% on the narrowest phones (320px), a word wider than the screen breaks mid-word (e.g. "Immigrat/ion"); nothing scrolls sideways. Automatic hyphenation would fix it but would also hyphenate headings at normal size, so it is not used.
 
 ## Next phases (in order)
 1. Confirm Google indexing beyond the home page; then read Search Console performance about two weeks after.
@@ -66,6 +67,8 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 4. Deferred: Spanish/Vietnamese pages (needs fluent reviewer), attorney referral page.
 
 ## Decisions changed recently
+- From 1280px the header keeps compact text-size/theme/language controls; below that they are 44x44 (owner, 2026-12-07). Why: visible nav links, 44px controls and the number button do not fit the 1,152px row in any font.
+- Only the header and the home hero call buttons are filled; other call buttons stay outlined, and the location page's full-hours link became an outline (2026-12-07/08). Why: one filled style for the one primary action.
 - The Chinese location pages keep the street address in English, with a short Chinese note that it is for navigation and mail (2026-12-07). Why: a translated street name would be an invented fact, and mail, GPS and ride apps need the English form.
 - Branch protection on `main` has no bypass, not even for admins (2026-12-01). Why: agents act through the owner's GitHub account, so an admin bypass would let them push to `main` too. Emergency path: switch the ruleset off in Settings → Rules.
 - Civic history, recognition photos, videos and family gallery moved off the practice site to life.shengchangmd.com (2026-11-30); the recognition-photo admin page spec is superseded by that repo's archive editor.
