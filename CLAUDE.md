@@ -605,7 +605,7 @@ npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
 npm test                             # 303 vitest tests (internal-links-exist's 3 skip with no dist/)
-npm run test:e2e                     # 118 Playwright tests (59 x chromium, webkit) against dist/; build first
+npm run test:e2e                     # 124 Playwright tests (62 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -813,7 +813,7 @@ correct in source
 
 ### Playwright (browser) tests
 
-Six spec files under `tests/e2e/`, 59 tests per browser, run in Chromium and
+Six spec files under `tests/e2e/`, 62 tests per browser, run in Chromium and
 WebKit (82 total) with `npm run test:e2e`. They load the **built** site through
 `astro preview` on port 3121 (`playwright.config.ts`), so build first with
 `ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
@@ -832,7 +832,12 @@ phone width. They assert DOM state and computed styles, never screenshots.
   show the hours and address as `practice.ts` and `locales.ts` give them, the
   Google and Apple directions links and the map embed are built from
   `practice.address`, and the hand-written Chinese hours strings state the same
-  clock times as `practice.hours.opens`/`closes`
+  clock times as `practice.hours.opens`/`closes`, and that no clock time
+  (上午9:00, 下午1:00, 9:00 AM, 1:00 PM) breaks across lines on any of the seven
+  pages that show the hours, at 320/390/768/1280. Seventeen did until
+  2026-12-07: Chinese breaks between any two characters (fixed by `.hours-text`,
+  `word-break: keep-all`, on every element showing `hoursWeekday`) and English
+  broke at the space before PM (fixed by a no-break space in `to12Hour`)
 - `language-switch.spec.ts` — every page in `dist/` with a switcher (41 today;
   the floor is 35, so it cannot pass on an empty build): each link goes to the
   same page in the target locale, returns 200 with the right `<html lang>`

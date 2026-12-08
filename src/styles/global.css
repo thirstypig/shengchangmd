@@ -153,6 +153,17 @@ body {
   background-color: var(--surface);
 }
 
+/* Office hours: break only at the spaces already in the string.
+   Chinese may otherwise break between any two characters, which split
+   「下午1:00」 into 「下」 / 「午1:00」 on phones (2026-12-07). keep-all is safe
+   here and nowhere broader: an hours line is short and has spaces, while
+   Chinese prose has few, and would stop wrapping under keep-all. Put the
+   class on every element that shows hoursWeekday; the e2e test in
+   hours-and-address.spec.ts checks every page that does. */
+.hours-text {
+  word-break: keep-all;
+}
+
 /* Clearance for the mobile sticky call bar so it never covers content. */
 @media (max-width: 767px) {
   body {

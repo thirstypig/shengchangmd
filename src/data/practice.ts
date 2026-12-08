@@ -174,7 +174,9 @@ function to12Hour(time: string): string {
   const [h, m] = time.split(':').map(Number);
   const period = h < 12 ? 'AM' : 'PM';
   const hour12 = h % 12 === 0 ? 12 : h % 12;
-  return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
+  // A no-break space (U+00A0) between the time and AM/PM, so "1:00 PM" can
+  // never wrap as "1:00 / PM". Every English hours display derives from here.
+  return `${hour12}:${String(m).padStart(2, '0')}\u00a0${period}`;
 }
 
 const hoursOpens = '09:00';
