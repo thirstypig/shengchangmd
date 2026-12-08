@@ -75,6 +75,12 @@ const phoneUrl = practice.phoneHref;
      red fill topped out at 5.71:1 for its label. */
   .call-button {
     display: inline-block;
+    /* At A+ 150% on a phone, letterspaced caps plus this padding made
+       "CALL TO CONFIRM REQUIREMENTS" 335px wide in a 272px column: an
+       inline-block will not shrink below its longest word. `anywhere` lets
+       it, and breaks that word only when nothing else fits (2026-12-08). */
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;

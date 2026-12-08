@@ -78,7 +78,12 @@ const t = {
     class="max-w-container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center gap-10 md:gap-12"
   >
     {/* Text Content */}
-    <div class="flex-1 order-2 md:order-1 text-center md:text-left">
+    {/* At A+ 150% the h1's "Immigration" made this column 475px wide on a
+        320px phone (2026-12-08). A flex item will not shrink below its
+        longest word unless told to: min-w-0 for the desktop row, and
+        max-w-full for the phone column, where a centered item takes its
+        fit-content width and min-width does not apply. */}
+    <div class="flex-1 min-w-0 max-w-full order-2 md:order-1 text-center md:text-left">
       <h1 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-4">
         {headline}
         {tagline && <span class="hero-tagline">{tagline}</span>}
@@ -87,8 +92,10 @@ const t = {
         {subheadline}
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center md:items-start gap-4">
-        <CallButton text={t.cta} size="lg" />
+      <div data-hero-cta class="flex flex-col sm:flex-row items-center md:items-start gap-4">
+        {/* Filled, like the header's number: one style for one action (design
+            review, 2026-12-07). */}
+        <CallButton text={t.cta} size="lg" variant="filled" />
         {
           practice.acceptingNewPatients && (
             <p class="flex items-center gap-2 text-base text-gray-700">

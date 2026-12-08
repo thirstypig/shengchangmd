@@ -605,7 +605,7 @@ npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
 npm test                             # 303 vitest tests (internal-links-exist's 3 skip with no dist/)
-npm run test:e2e                     # 154 Playwright tests (77 x chromium, webkit) against dist/; build first
+npm run test:e2e                     # 172 Playwright tests (86 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -813,8 +813,8 @@ correct in source
 
 ### Playwright (browser) tests
 
-Six spec files under `tests/e2e/`, 77 tests per browser, run in Chromium and
-WebKit (154 total) with `npm run test:e2e`. They load the **built** site through
+Six spec files under `tests/e2e/`, 86 tests per browser, run in Chromium and
+WebKit (172 total) with `npm run test:e2e`. They load the **built** site through
 `astro preview` on port 3121 (`playwright.config.ts`), so build first with
 `ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
 runners never pick up each other's files. Every check below is one that no
@@ -859,14 +859,27 @@ phone width. They assert DOM state and computed styles, never screenshots.
 - `mobile-layout.spec.ts` — at 320 and 390 px, on home, about, services, the
   I-693 page, hours and location in all three locales: nothing sticks out past
   the right edge, and the sticky call bar is inside the viewport, uncovered, at
-  least 44×44, and still there after scrolling to the bottom
+  least 44×44, and still there after scrolling to the bottom. And at the site's own A+ sizes
+  (125%, 150%) on those pages plus contact and insurance, nothing scrolls
+  sideways, with the offending *text* named even when its box fits. Until
+  2026-12-08 every layout test ran at 100%, and A+ on a phone scrolled six
+  pages sideways by up to 83px, for the readers who press it. Three causes,
+  none font-specific: a flex item's `min-width: auto` (hero column; About
+  certification card), a centered column item's fit-content width (hero on
+  phones needs `max-w-full`, not `min-w-0`), and unbreakable strings (the
+  email address; letterspaced caps in `CallButton`). `body` now has
+  `overflow-wrap: break-word` and `CallButton` `overflow-wrap: anywhere`.
+  At 150%/320px a word wider than the screen breaks mid-word ("Immigrat/ion");
+  `hyphens: auto` would fix that and re-hyphenate headings at 100%, so it is
+  not used
 - `desktop-header.spec.ts` — the header is one row of controls at 1024, 1280
   and 1440 px (vertical centers of every hit-testable link and button within
   12px; hit-testable, because the collapsed mobile menu keeps a box), and no
   page scrolls sideways at 768, 900 or 1024. Production overflowed by 164px at
   768 and 42px at 900 before #109 (2026-12-07). Between 1024 and 1279 the nav
   links sit in the ☰ menu, by the owner's choice. From 768px up the header's
-  call button is FILLED with `--brand-fill` and shows a phone icon and the
+  call button is FILLED (and so is the home hero's, 2026-12-08, the same
+  `--brand-fill`, asserted in 3 locales × 2 themes at 390 and 1440) with `--brand-fill` and shows a phone icon and the
   number (owner, 2026-12-07, after a design review called the outline the
   weakest control on the page; a desktop tel: link can't be tapped, so the
   number must be readable). It trades the ghost's AAA 8.2:1 for AA 5.7:1, and
