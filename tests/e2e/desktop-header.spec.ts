@@ -131,12 +131,26 @@ for (const locale of LOCALES) {
   });
 }
 
+/*
+  The site's own A+ control scales the root font size to 125% and 150%. Before
+  2026-12-07 the desktop row was flex-nowrap, so at 125% it overran by 227px
+  and the page scrolled sideways 157px at 1280 (387px at 150%): the control
+  built for older patients broke the layout for them. The row now wraps when
+  it must, so at every text size and width no control may leave the row and
+  the page may not scroll sideways. (At 100% it is still one row; the
+  one-row test above.)
+*/
+const FONT_SCALE_INDEXES = [0, 1, 2]; // 100%, 125%, 150% (FontSizeControl SCALE_STEPS)
+
 for (const locale of LOCALES) {
-  test(`${locale}: from 1280 every header control fits inside the header row`, async ({ page }) => {
+  test(`${locale}: at every text size, header controls stay inside the row`, async ({ page }) => {
     const over: string[] = [];
-    for (const width of ROW_CHECK_WIDTHS) {
+    for (const idx of FONT_SCALE_INDEXES) for (const width of [1024, ...ROW_CHECK_WIDTHS]) {
       await page.setViewportSize({ width, height: 800 });
+      await page.addInitScript((i) => localStorage.setItem('font-scale-index', String(i)), idx);
       await page.goto(`${prefix(locale)}/`);
+      const scroll = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (scroll > 0) over.push(`@${width} scale#${idx}: page scrolls sideways ${scroll}px`);
       const r = await page.evaluate((sel) => {
         const row = document.querySelector('header [data-header-tools]')!.parentElement!;
         const cs = getComputedStyle(row);
@@ -150,7 +164,7 @@ for (const locale of LOCALES) {
         return { left, right, n: els.length, items: els.map((el) => { const b = el.getBoundingClientRect(); return { name: el.getAttribute('aria-label') || el.textContent?.trim() || '', l: b.left, r: b.right }; }) };
       }, TARGET_SELECTOR);
       expect(r.n, `@${width} controls found`).toBeGreaterThanOrEqual(5);
-      for (const it of r.items) if (it.l < r.left - 0.5 || it.r > r.right + 0.5) over.push(`@${width} "${it.name}" ${Math.round(it.l)}..${Math.round(it.r)} outside row ${Math.round(r.left)}..${Math.round(r.right)}`);
+      for (const it of r.items) if (it.l < r.left - 0.5 || it.r > r.right + 0.5) over.push(`@${width} scale#${idx} "${it.name}" ${Math.round(it.l)}..${Math.round(it.r)} outside row ${Math.round(r.left)}..${Math.round(r.right)}`);
     }
     expect(over, 'controls overrunning the header row').toEqual([]);
   });

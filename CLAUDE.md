@@ -875,7 +875,16 @@ phone width. They assert DOM state and computed styles, never screenshots.
   **`scrollWidth` cannot see leftward overflow** (the first 44px build pushed
   "−" off the left edge at 320 and the overflow check passed; the tools strip
   now wraps below 1024px), and **a viewport check cannot see a row overrun**
-  that still fits on screen, which is why the 49px went unnoticed on a Mac
+  that still fits on screen, which is why the 49px went unnoticed on a Mac.
+  **The row wraps instead of overflowing** (no `lg:flex-nowrap`): #109 made
+  it nowrap, and the site's own A+ control (125%, 150%) then overran it by
+  227–463px and scrolled the page sideways up to 387px at 1280 — the control
+  built for older patients broke the layout for them, and every test ran at
+  100% only. At 100% it is still one row; at 125/150% it becomes two. The
+  spec checks all three text sizes at 1024/1280/1440. To keep one row at 100%
+  in CI's wide Linux fonts, ≥1280 trims spacing (nav gap and tracking, row
+  gap, language-link padding, call padding) and hides the call icon; slack
+  measured 2026-12-07 ~90px on macOS, ~40px with a Verdana stand-in for CI
 
 **A known local flake:** under the full suite, `page.goto` occasionally fails
 with `net::ERR_ABORTED` against `astro preview` (seen 2026-12-07, 1–3 tests a

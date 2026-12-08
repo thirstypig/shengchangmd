@@ -63,7 +63,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     so keyboard focus moves left to right where most keyboard users are.
   */}
   <div
-    class="max-w-container mx-auto px-4 md:px-6 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 lg:gap-x-3 lg:py-3 lg:min-h-16"
+    class="max-w-container mx-auto px-4 md:px-6 flex flex-wrap items-center justify-between gap-x-4 lg:gap-x-3 xl:gap-x-2 lg:py-3 lg:min-h-16"
   >
     {/*
       Name and speciality stack, both at the same size — the speciality is set
@@ -80,7 +80,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     <a
       href={homeHref}
       data-header-brand
-      class="flex items-center gap-3 min-w-0 basis-0 grow lg:basis-auto lg:grow-0 lg:shrink-0 leading-tight py-3 lg:py-0"
+      class="flex items-center gap-3 xl:gap-2 min-w-0 basis-0 grow lg:basis-auto lg:grow-0 lg:shrink-0 leading-tight py-3 lg:py-0"
     >
       <Logo {locale} size={44} />
       <span class="flex flex-col min-w-0">
@@ -113,7 +113,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     <div class="flex items-center gap-2 shrink-0">
       {/* On mobile the sticky bottom bar carries the call CTA, so hide it here. */}
       <span class="hidden md:block" data-header-call>
-        <CallButton text={callLabel} variant="filled" showNumber size="base" className="lg:px-4 lg:py-2.5 lg:text-sm" />
+        <CallButton text={callLabel} variant="filled" showNumber size="base" className="lg:px-4 xl:px-3 lg:py-2.5 lg:text-sm" />
       </span>
       <MobileNav {locale} {currentPath} />
     </div>

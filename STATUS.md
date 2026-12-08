@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- 2026-12-07: fixed the desktop header breaking at larger text: with A+ at 125% or 150% the page scrolled sideways (157–387px at 1280) since the one-row header (#109) shipped earlier the same day. The header now wraps to two rows at large text and stays one row at normal size.
 - 2026-12-07: header controls (text size, theme, language) are 44x44 on phones, tablets and up to 1279px, up from 32/40px, for older patients; the 1280+ desktop row keeps the compact size because it has no room. On 320px phones the theme toggle takes a second line.
 - 2026-12-07: the header's Call Now is a filled button showing (626) 573-0055 from tablet width up (was an outline reading "Call Now"), all three languages, both themes; phones keep the sticky call bar.
 - 2026-12-07: office hours no longer break mid-time on narrow screens. A new browser test found 17 splits across all three languages (下 / 午1:00 in Chinese, 1:00 / PM in English) on location, contact, insurance, services and the I-693 page; all fixed.
