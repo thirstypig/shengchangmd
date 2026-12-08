@@ -87,6 +87,12 @@
    8px. Stacked, the value gets the box's full width (design review,
    2026-12-07). */
 @media (max-width: 479px) {
+  /* 1rem, not 1.5rem: at A+ 150% that returns 24px, enough for the hours
+     range in wide fonts to stay on one line instead of breaking. */
+  .hours-box,
+  .contact-box {
+    padding: 1rem;
+  }
   .hours-item {
     flex-direction: column;
     gap: 0;

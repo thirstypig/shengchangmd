@@ -151,6 +151,12 @@ body {
   line-height: 1.6;
   color: var(--text-strong);
   background-color: var(--surface);
+  /* A word longer than its line breaks instead of running off the screen.
+     It changes nothing at normal sizes: a word is broken only when it fits
+     no line at all. At A+ 150% on a phone, the contact page's email address
+     ran 96px out of its button and headings' long words ("Certifications")
+     out of the page (2026-12-08). */
+  overflow-wrap: break-word;
 }
 
 /* Office hours: break only at the spaces already in the string.
@@ -162,6 +168,12 @@ body {
    hours-and-address.spec.ts checks every page that does. */
 .hours-text {
   word-break: keep-all;
+  /* The range is unbreakable on purpose (practice.ts hours.weekday). As a
+     last resort, when it fits no line at all, it may break: at A+ 150% on a
+     320px phone in CI's Linux fonts it was 9px wider than the location
+     page's box, and as a grid item the box grew and scrolled the page.
+     `anywhere` also shrinks the box's minimum width (2026-12-08). */
+  overflow-wrap: anywhere;
 }
 
 /* Clearance for the mobile sticky call bar so it never covers content. */

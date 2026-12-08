@@ -82,6 +82,28 @@ for (const locale of LOCALES) {
 }
 
 /*
+  Design review, 2026-12-07: the home hero's call button was an outline beside
+  the header's filled number, two styles for one action. It is filled with
+  --brand-fill too, in both themes, at phone and desktop widths.
+*/
+for (const locale of LOCALES) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`${locale} ${theme}: the home hero call button is filled like the header's`, async ({ page }) => {
+      await setTheme(page, theme);
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${prefix(locale)}/`);
+        const link = page.locator('[data-hero-cta] a.call-button');
+        await expect(link, `@${width}`).toBeVisible();
+        await expect(link, `@${width}`).toHaveAttribute('href', practice.phoneHref);
+        const bg = await link.evaluate((el) => getComputedStyle(el).backgroundColor);
+        expect(bg, `@${width} background`).toBe(await resolveToken(page, '--brand-fill'));
+      }
+    });
+  }
+}
+
+/*
   Owner, 2026-12-07 (from the design review): every header control is at least
   44x44 CSS px below 1280px. From 1280 the one-row header with visible links
   has no room for them (it overran its row by ~25px on macOS and pushed the
