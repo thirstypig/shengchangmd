@@ -210,7 +210,13 @@ export const practice: PracticeInfo = {
     // 9:00 AM – 1:00 PM confirmed by the practice owner 2026-08-06.
     opens: hoursOpens,
     closes: hoursCloses,
-    weekday: `Monday–Friday ${to12Hour(hoursOpens)} – ${to12Hour(hoursCloses)}`,
+    // The range stays on one line, so a phone breaks only after
+    // "Monday–Friday" (design review, 2026-12-07). No-break spaces alone are
+    // not enough: an en dash allows a break after it, and Unicode line
+    // breaking (UAX #14, rule LB12a) lets that break happen even before a
+    // no-break space. The word joiner \u2060 after the dash forbids it (LB11
+    // outranks LB12a). The Chinese strings in locales.ts do the same.
+    weekday: `Monday–Friday ${to12Hour(hoursOpens)}\u00a0–\u2060\u00a0${to12Hour(hoursCloses)}`,
     weekend: 'Closed Saturday and Sunday',
   },
   acceptingNewPatients: true,

@@ -82,6 +82,23 @@
   color: var(--text);
 }
 
+/* Phones: label above value. The hours range does not wrap (practice.ts
+   hours.weekday), and beside a 100px label it overflowed a 320px screen by
+   8px. Stacked, the value gets the box's full width (design review,
+   2026-12-07). */
+@media (max-width: 479px) {
+  .hours-item {
+    flex-direction: column;
+    gap: 0;
+  }
+  .hours-item .label {
+    min-width: 0;
+  }
+  .hours-item .time {
+    text-align: left;
+  }
+}
+
 .hours-note {
   font-size: 0.9rem;
   color: var(--text-muted);

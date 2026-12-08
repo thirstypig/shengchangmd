@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { practice } from '../../src/data/practice';
 import { getTranslation } from '../../src/i18n/locales';
 import { LOCALES, prefix } from './helpers';
@@ -92,42 +92,65 @@ function timeTokens(locale: (typeof LOCALES)[number]): string[] {
   return tokens;
 }
 
+/** The whole range, opening time to closing time, as the hours string has
+ *  it: 上午9:00 – 下午1:00, or 9:00 AM – 1:00 PM. */
+function rangeToken(locale: (typeof LOCALES)[number]): string {
+  const weekday = locale === 'en' ? practice.hours.weekday : getTranslation(locale, 'hoursWeekday');
+  const [open, close] = timeTokens(locale);
+  return weekday.slice(weekday.indexOf(open!), weekday.indexOf(close!) + close!.length);
+}
+
+/** Every rendered occurrence of each token on every hours page and width,
+ *  with the number of lines it spans. */
+async function measure(page: Page, locale: (typeof LOCALES)[number], tokens: string[]) {
+  const splits: string[] = [];
+  let seen = 0;
+  for (const width of HOURS_WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const p of HOURS_PAGES) {
+      const path = `${prefix(locale)}${p}`;
+      await page.goto(path);
+      const found = await page.evaluate((toks) => {
+        const out: { token: string; lines: number; context: string }[] = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const text = n.textContent ?? '';
+          for (const tok of toks) {
+            for (let i = text.indexOf(tok); i !== -1; i = text.indexOf(tok, i + 1)) {
+              const r = document.createRange();
+              r.setStart(n, i);
+              r.setEnd(n, i + tok.length);
+              const rects = [...r.getClientRects()].filter((x) => x.width > 0 && x.height > 0);
+              if (rects.length === 0) continue; // not rendered (e.g. a collapsed menu)
+              const tops = rects.map((x) => Math.round(x.top));
+              const lines = new Set(tops.map((t) => Math.round(t / 4))).size;
+              out.push({ token: tok, lines, context: text.trim().slice(0, 40) });
+            }
+          }
+        }
+        return out;
+      }, tokens);
+      seen += found.length;
+      for (const f of found) if (f.lines > 1) splits.push(`${path} @${width}px: 「${f.token}」 in "${f.context}"`);
+    }
+  }
+  expect(seen, 'rendered hours found (so this cannot pass on an empty page)').toBeGreaterThan(HOURS_PAGES.length * HOURS_WIDTHS.length);
+  return splits;
+}
+
 for (const locale of LOCALES) {
   test(`${locale}: no clock time breaks across lines, on any page or width`, async ({ page }) => {
     const tokens = timeTokens(locale);
     expect(tokens.length, 'time tokens found in the hours string').toBe(2);
-    const splits: string[] = [];
-    let seen = 0;
-    for (const width of HOURS_WIDTHS) {
-      await page.setViewportSize({ width, height: 900 });
-      for (const p of HOURS_PAGES) {
-        const path = `${prefix(locale)}${p}`;
-        await page.goto(path);
-        const found = await page.evaluate((toks) => {
-          const out: { token: string; lines: number; context: string }[] = [];
-          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-            const text = n.textContent ?? '';
-            for (const tok of toks) {
-              for (let i = text.indexOf(tok); i !== -1; i = text.indexOf(tok, i + 1)) {
-                const r = document.createRange();
-                r.setStart(n, i);
-                r.setEnd(n, i + tok.length);
-                const rects = [...r.getClientRects()].filter((x) => x.width > 0 && x.height > 0);
-                if (rects.length === 0) continue; // not rendered (e.g. a collapsed menu)
-                const tops = rects.map((x) => Math.round(x.top));
-                const lines = new Set(tops.map((t) => Math.round(t / 4))).size;
-                out.push({ token: tok, lines, context: text.trim().slice(0, 40) });
-              }
-            }
-          }
-          return out;
-        }, tokens);
-        seen += found.length;
-        for (const f of found) if (f.lines > 1) splits.push(`${path} @${width}px: 「${f.token}」 in "${f.context}"`);
-      }
-    }
-    expect(seen, 'rendered hours times found (so this cannot pass on an empty page)').toBeGreaterThan(HOURS_PAGES.length * HOURS_WIDTHS.length);
-    expect(splits, 'times broken across lines').toEqual([]);
+    expect(await measure(page, locale, tokens), 'times broken across lines').toEqual([]);
+  });
+
+  // Design review, 2026-12-07: with each time whole, phones still broke the
+  // range at the dash, 「週一至週五 上午9:00 –」 / 「下午1:00」. The range now
+  // holds together and the only break left is after the day label.
+  test(`${locale}: the hours range stays on one line, on any page or width`, async ({ page }) => {
+    const range = rangeToken(locale);
+    expect(range, 'range read from the hours string').toMatch(/–/);
+    expect(await measure(page, locale, [range]), 'hours range broken across lines').toEqual([]);
   });
 }
