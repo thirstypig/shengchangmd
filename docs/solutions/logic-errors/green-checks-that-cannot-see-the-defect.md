@@ -293,6 +293,55 @@ Both are the same shape as the rest of this document with one twist: nothing
 was misconfigured or skipped. The check that existed answered a different
 question from the one being asked.
 
+## 2026-12-08: every layout test ran at one text size, in one font
+
+**The site's own A+ control broke the layout, and no test had ever pressed it.**
+The header spec, the mobile-layout spec and the overflow checks all ran at 100%
+text. At 125% and 150%, the sizes the control exists for, the desktop header
+(made `flex-nowrap` in #109 that morning) scrolled the page sideways by up to
+387px, and six phone pages scrolled by up to 83px. Both were live; the phone
+ones predated the session. A test at 125/150% (#115, #117), written before
+the fixes, found more than a manual scan of production had: `/about/` and
+`/services/` were in neither the bug report nor the scan's page list.
+
+Three causes, none font-specific, each found by tracing the box chain rather
+than guessing:
+
+- a flex item's `min-width: auto` holds it at its longest word (hero column,
+  About certification card): `min-w-0`;
+- in a **centered column** flexbox the item takes its fit-content width, so
+  `min-w-0` does nothing; it needs `max-w-full`. The first hero fix was
+  `min-w-0` alone and the test stayed red on phones;
+- an unbreakable string (the email address; letterspaced caps in a button)
+  spills out of a box that itself fits. **No element overflows, so an
+  element-box check names nothing.** The new test walks text nodes' client
+  rects and names the text.
+
+**Two more blind spots in the measurement itself**, both from the header work:
+`scrollWidth` cannot see **leftward** overflow (the first 44px build pushed
+"−" off the left edge at 320 and the overflow check passed), and a
+**viewport** check cannot see a control that overruns its own **row** while
+still fitting on screen (49px on macOS, invisible until CI's wider Linux fonts
+pushed it off screen). Both checks now assert containment in the row and the
+viewport, not page scroll.
+
+**CI's fonts are a different test environment, not noise.** Three failures
+this session reproduced only in Linux WebKit: the row overrun, then a 52px
+overrun from the filled number button, then a 9px location-page overflow
+caused by #116's own fix. Each time the Mac passed with a few pixels of slack.
+A Verdana/Hiragino stand-in in local WebKit reproduced each failure (within
+~9px of CI) and confirmed each fix before pushing, which beat push-and-wait.
+"A layout fix that depends on font metrics is not a fix" held every time: the
+fixes that stuck (wrap instead of nowrap; `overflow-wrap: anywhere` as a last
+resort) are font-independent, and the spacing trims only buy margin.
+
+**A no-break space does not hold an en dash.** Keeping 「上午9:00 – 下午1:00」 on one
+line with `\u00a0–\u00a0` still broke after the dash in 10 places: the dash
+is line-break class BA, and UAX #14 rule LB12a permits a break before a
+no-break space that follows BA. A word joiner `\u2060` after the dash
+forbids it (LB11 outranks LB12a). The test went red, then red with NBSP only,
+then green, which is how the intermediate "fix" was caught before it shipped.
+
 ## The three shapes, and why the distinction matters
 
 These are not one pattern. Sorting them changes the fix:
@@ -338,6 +387,13 @@ the control in the page. The question that would have caught all seven is not
    against a value that later moved. Failing once is necessary, not sufficient.
 
 ## Still open
+
+- **Real Android/Linux fonts are tested only in CI.** Local runs and every
+  production check use macOS fonts; the Verdana stand-in approximates CI's
+  width (it ran ~9px narrow) and is not a substitute for it.
+- **At A+ 150% on a 320px phone a word wider than the screen breaks mid-word**
+  ("Immigrat/ion"). `hyphens: auto` would fix it and also re-hyphenate
+  headings at 100%, so it is not used. Accepted, not solved.
 
 - **No check reads a binary's metadata beyond images.** `tests/assets/image-metadata.test.ts`
   now parses JPEG EXIF for GPS after a home address shipped in 90 files
