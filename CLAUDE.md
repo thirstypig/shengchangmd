@@ -98,7 +98,9 @@ both — a resting screenshot in one theme is not evidence.**
 - Hours, address, phone, WeChat ID → `src/data/practice.ts` (single source of
   truth). The address lives there as `addressParts`; `practice.address` is
   derived from it, so the prose address and the JSON-LD `PostalAddress` cannot
-  drift apart. WeChat ID (`practice.wechatId`) is locale-neutral like phone and
+  drift apart. Every `tel:` link reads `practice.phoneHref`, derived from
+  `phone` as `tel:+1` plus its digits; 17 links on 11 pages hand-wrote a bare
+  `tel:6265730055` until 2026-12-07 (#108). WeChat ID (`practice.wechatId`) is locale-neutral like phone and
   email, so it's interpolated directly into Chinese pages rather than routed
   through `getPracticeLocalized()`.
 - **A fact copied into a second place will drift, and your fix will reach only
@@ -602,8 +604,8 @@ automated check in this repo passed while this was about to ship:
 npm install
 npm run dev                          # http://localhost:3120
 ALLOW_INDEXING=true npm run build    # 44 pages; postbuild runs verify-css + verify-build
-npm test                             # 300 vitest tests (299 + 1 skipped file with no dist/)
-npm run test:e2e                     # 82 Playwright tests (41 x chromium, webkit) against dist/; build first
+npm test                             # 303 vitest tests (internal-links-exist's 3 skip with no dist/)
+npm run test:e2e                     # 118 Playwright tests (59 x chromium, webkit) against dist/; build first
 ```
 
 **`npm run build` on its own fails locally, and that is expected.** `ALLOW_INDEXING`
@@ -621,7 +623,7 @@ touching the build config.
 
 ## Tests
 
-Seventeen vitest files, 300 tests (299 passing, 1 skipped), run with `npm test` (the Playwright suite is separate; see below). **One of them reads `dist/` and
+Seventeen vitest files, 303 tests, run with `npm test` (the Playwright suite is separate; see below). **One of them reads `dist/` and
 skips itself when there is none**, which is always the case in the pre-build
 `npm test` step in CI. Since 2026-10-15 a post-build workflow step runs it
 again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
@@ -647,7 +649,8 @@ again with `REQUIRE_DIST=1` (see `internal-links-exist` below and todo 013):
   [`docs/solutions/logic-errors/green-checks-that-cannot-see-the-defect.md`](docs/solutions/logic-errors/green-checks-that-cannot-see-the-defect.md)
 - `tests/data/source-integrity.test.ts` — guards facts against being stored
   twice: the address must stay derived from `addressParts`, no file outside
-  `practice.ts` may restate the address or phone, no hardcoded map URLs, place
+  `practice.ts` may restate the address or phone or build a `tel:` link (and
+  `phoneHref` must match `tel:+1` and ten digits), no hardcoded map URLs, place
   ids or coordinates, and no locale key may be defined without a page reading it.
   That last rule used to name `serviceCards` explicitly, so `patientScope` and
   `coverage` were structurally outside what it could see when they were added on
@@ -810,7 +813,7 @@ correct in source
 
 ### Playwright (browser) tests
 
-Five spec files under `tests/e2e/`, 41 tests per browser, run in Chromium and
+Six spec files under `tests/e2e/`, 59 tests per browser, run in Chromium and
 WebKit (82 total) with `npm run test:e2e`. They load the **built** site through
 `astro preview` on port 3121 (`playwright.config.ts`), so build first with
 `ALLOW_INDEXING=true npm run build`. Vitest only collects `*.test.ts`, so the two
@@ -845,6 +848,18 @@ phone width. They assert DOM state and computed styles, never screenshots.
   I-693 page, hours and location in all three locales: nothing sticks out past
   the right edge, and the sticky call bar is inside the viewport, uncovered, at
   least 44×44, and still there after scrolling to the bottom
+- `desktop-header.spec.ts` — the header is one row of controls at 1024, 1280
+  and 1440 px (vertical centers of every hit-testable link and button within
+  12px; hit-testable, because the collapsed mobile menu keeps a box), and no
+  page scrolls sideways at 768, 900 or 1024. Production overflowed by 164px at
+  768 and 42px at 900 before #109 (2026-12-07). Between 1024 and 1279 the nav
+  links sit in the ☰ menu, by the owner's choice
+
+**A known local flake:** under the full suite, `page.goto` occasionally fails
+with `net::ERR_ABORTED` against `astro preview` (seen 2026-12-07, 1–3 tests a
+run, different ones each time, never when a spec runs alone). It is a network
+abort, not an assertion. CI's `retries: 1` hides it, so a red that passes on
+retry is this, and a red that repeats is real. Not yet diagnosed.
 
 **On their first run, on 2026-11-30, they found two real defects on production**
 that every source- and HTML-reading check had passed, and both were fixed in
@@ -917,14 +932,19 @@ file was valid. Every check in this repo was green throughout, because they all
 assert what the site *permits* (robots meta, robots.txt, sitemap membership),
 and none can see what Google *did*. On 2026-10-16 the child sitemap was
 submitted directly and indexing requested for seven key pages (log in todo
-010). **That did nothing:** on 2026-12-05 the report still showed one page,
-the child sitemap was still unread, and all seven pages were still "URL is
-unknown to Google", although a live test called them indexable. The same
-resubmit and requests were repeated that day; do not repeat them a third time.
-The next levers are outside links (the Google Business Profile website field,
-owner) or a sitemap at a new URL. Until the Pages report shows more than one
-page indexed, treat every "live in Google" statement about a page other than
-`/` as unverified.
+010). That produced no crawl. The same resubmit and requests were repeated
+on 2026-12-05, and **those did**: Crawl Stats (Settings → Crawl stats → HTML),
+read 2026-12-07, shows Googlebot had fetched only `/` in 90 days (9/23, 10/9),
+then fetched all seven requested pages on the morning of 12-05 and found both
+articles by link that evening, all 200 OK. **Read Crawl Stats, not the Pages
+report, to judge a crawl request**: the Pages report lags by days, and reading
+it hours after the 12-05 requests is how this file came to say they "did
+nothing". Crawled is not indexed: recheck the Pages report around 2026-12-19.
+Do not resubmit or re-request a third time; if the pages were crawled and still
+not indexed, the next lever is outside links (the Google Business Profile
+website field, owner). Until the Pages report shows more than one page indexed,
+treat every "live in Google" statement about a page other than `/` as
+unverified.
 
 **The owner indexed them ahead of Dr. Chang's read** ("just publish Chinese and
 English now", 2026-09-22), reversing his own 2026-09-14 decision to wait. The
