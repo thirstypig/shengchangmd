@@ -108,7 +108,7 @@ const homeHref = locale === 'en' ? '/' : `/${locale}/`;
     <div class="flex items-center gap-2 shrink-0">
       {/* On mobile the sticky bottom bar carries the call CTA, so hide it here. */}
       <span class="hidden md:block" data-header-call>
-        <CallButton text={callLabel} size="base" className="lg:px-4 lg:py-2.5 lg:text-sm" />
+        <CallButton text={callLabel} variant="filled" showNumber size="base" className="lg:px-4 lg:py-2.5 lg:text-sm" />
       </span>
       <MobileNav {locale} {currentPath} />
     </div>
