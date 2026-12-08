@@ -103,9 +103,11 @@ const unavailableMarker = getTranslation(currentLocale, 'footer.englishOnly');
   .language-link {
     display: inline-flex;
     align-items: center;
-    /* 40px tall rather than 48: this is a compact utility strip, and the links
-       still exceed the 24px AAA target-size minimum with room to spare. */
-    min-height: 40px;
+    /* 44x44, WCAG 2.5.5 (AAA), like the other header controls. Was 40px tall
+       (and "EN" 35px wide) until 2026-12-07. */
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.5rem 0.5rem;
     text-decoration: none;
     white-space: nowrap;

@@ -55,12 +55,13 @@ const t = (key: string) => getTranslation(locale, key);
     position: relative;
   }
 
-  /* Compact 32px controls. They sit in a narrow utility strip where 48px boxes
-     dominated the mobile header; 32px still clears the 24px AAA target-size
-     minimum, and the page's own body text remains at 18px. */
+  /* 44px: WCAG 2.5.5 (AAA) target size. These were 32px until 2026-12-07,
+     sized against a "24px AAA minimum" that is actually AA (2.5.8). The
+     practice's patients skew older, and this control exists for them.
+     tests/e2e/desktop-header.spec.ts checks every header control. */
   .font-size-btn {
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: 3px;

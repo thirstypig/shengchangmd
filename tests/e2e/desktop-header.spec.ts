@@ -80,3 +80,47 @@ for (const locale of LOCALES) {
     });
   }
 }
+
+/*
+  Owner, 2026-12-07 (from the design review): every header control is at least
+  44x44 CSS px, at every width. They were 32px (text size, theme) and 40px
+  (language links), sized against "the 24px AAA minimum", which is wrong: 24px
+  is WCAG 2.2 AA (2.5.8); AAA (2.5.5) is 44px. Many of this practice's
+  patients are older, and these controls exist for them.
+
+  Every rendered control counts, and each must also lie inside the viewport.
+  The first version of this test skipped controls that failed a hit test, and
+  so skipped the one it most needed: at 320px the 44px "−" button was pushed
+  off the LEFT edge, where nothing scrolls and scrollWidth-based overflow
+  checks cannot see it. Found by looking at a screenshot.
+*/
+const TARGET_WIDTHS = [320, 390, 768, 1024, 1280];
+const TARGET_SELECTOR = '.font-size-btn, .theme-toggle, .language-link, #mobile-menu-toggle, [data-header-call] a';
+
+for (const locale of LOCALES) {
+  test(`${locale}: header controls are at least 44x44 at every width`, async ({ page }) => {
+    const small: string[] = [];
+    let checked = 0;
+    for (const width of TARGET_WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${prefix(locale)}/`);
+      const boxes = await page.$$eval(TARGET_SELECTOR, (els) =>
+        els
+          .map((el) => {
+            const r = el.getBoundingClientRect();
+            const rendered = r.width > 0 && r.height > 0 && (el as HTMLElement).checkVisibility({ visibilityProperty: true });
+            const inside = r.left >= 0 && r.right <= window.innerWidth;
+            return { rendered, inside, w: r.width, h: r.height, left: r.left, right: r.right, name: el.getAttribute('aria-label') || el.textContent?.trim() || el.className };
+          })
+          .filter((b) => b.rendered),
+      );
+      checked += boxes.length;
+      for (const b of boxes) {
+        if (b.w < 44 || b.h < 44) small.push(`@${width} "${b.name}" ${Math.round(b.w)}x${Math.round(b.h)}`);
+        if (!b.inside) small.push(`@${width} "${b.name}" outside the viewport (${Math.round(b.left)}..${Math.round(b.right)})`);
+      }
+    }
+    expect(checked, 'controls found (so this cannot pass on an empty header)').toBeGreaterThan(TARGET_WIDTHS.length * 5);
+    expect(small, 'controls under 44x44 or off screen').toEqual([]);
+  });
+}
