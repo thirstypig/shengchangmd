@@ -258,6 +258,41 @@ had not opened in the three weeks since the property was verified. The word
 evidence covered only the precondition. No local check can fix this. Use
 Search Console's Pages report as the source for any "in Google" claim.
 
+## 2026-12-07: two more, where the evidence was right and read too narrowly
+
+**The office hours broke mid-time, 17 times.** A design reviewer, working from
+screenshots, noticed the zh-hant location page at 390px rendering
+「上午9:00 – 下」 on one line and 「午1:00」 on the next. Every check in the repo
+was green, and correctly so: the string in `locales.ts` is right, the built HTML
+is right, the hours e2e spec found the right text. A line break is a fact about
+*layout*, which no source, HTML or text-content assertion can see. Chinese may
+break between any two characters; English broke at the space before PM.
+
+The reviewer saw one instance. A test written before the fix, measuring the
+client rects of every rendered time token on every page that shows the hours, in
+all three locales at 320/390/768/1280, found **17**: twelve Chinese, five English
+(including `/contact/` at 768px, which nobody had reported). Fixing the one page
+the reviewer named would have left sixteen. This is the "verify against the
+invariant, not against your diff" rule applied to rendering: measure every place
+the fact renders, not the place someone happened to look. Fixed in #112 with
+`.hours-text { word-break: keep-all }` on every element that shows
+`hoursWeekday` and a no-break space in `to12Hour`; each half was shown to be
+necessary by reverting it and watching only its own locales go red.
+
+**A Search Console fix was declared dead because the wrong report was read.**
+On 2026-12-05 the indexing requests from 10-16 were judged to have done nothing,
+and the 12-05 repeat was recorded the same way, from the Pages report, which
+still showed one indexed page. Crawl Stats, read 12-07, showed Googlebot had
+fetched only `/` in 90 days and then fetched all seven requested pages on the
+morning of 12-05. The Pages report lags by days; reading it hours after an
+action can only confirm the old state. The data was accurate. It was the wrong
+instrument for the question "did the request cause a crawl", and CLAUDE.md
+carried the wrong conclusion for two days.
+
+Both are the same shape as the rest of this document with one twist: nothing
+was misconfigured or skipped. The check that existed answered a different
+question from the one being asked.
+
 ## The three shapes, and why the distinction matters
 
 These are not one pattern. Sorting them changes the fix:
