@@ -14,7 +14,7 @@ const navItems = primaryNav(locale);
 const isActive = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
 ---
 
-<div class="md:hidden">
+<div class="xl:hidden">
   <button
     id="mobile-menu-toggle"
     class="p-3 text-gray-700 hover:text-primary-600"
@@ -29,7 +29,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 
   <div
     id="mobile-menu"
-    class="fixed inset-0 bg-white z-40 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden"
+    class="fixed inset-0 bg-white z-40 transform -translate-x-full transition-transform duration-300 ease-in-out xl:hidden"
     style="top: 60px; left: 0; right: 0; bottom: 0;"
   >
     <nav class="p-6 space-y-4">
@@ -61,6 +61,12 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
         menu.classList.add('-translate-x-full');
         toggle.setAttribute('aria-expanded', 'false');
       } else {
+        // Open below the header's real bottom edge. The inline top: 60px is
+        // older than the tools strip and the 1024–1279px band; the header is
+        // 81px there and 130px or more on phones, so a fixed 60px covered
+        // part of it, including the call button (seen 2026-12-07).
+        const header = toggle.closest('header');
+        if (header) menu.style.top = `${Math.round(header.getBoundingClientRect().bottom)}px`;
         menu.classList.add('translate-x-0');
         menu.classList.remove('-translate-x-full');
         toggle.setAttribute('aria-expanded', 'true');

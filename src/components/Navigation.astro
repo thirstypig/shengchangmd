@@ -14,7 +14,7 @@ const navItems = primaryNav(locale);
 const isActive = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
 ---
 
-<nav class="hidden md:flex items-center" aria-label={getTranslation(locale, 'primaryNavigation')}>
+<nav class="hidden xl:flex items-center" aria-label={getTranslation(locale, 'primaryNavigation')}>
   {
     navItems.map((item) => (
       <a
@@ -41,7 +41,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
      #8a2f3c on a dark surface on 2026-08-05; a scoped rule against a token
      cannot repeat that, because there is no Tailwind rule to fall back to. */
   nav {
-    gap: clamp(0.9rem, 1.9vw, 1.75rem);
+    gap: clamp(0.85rem, 1.1vw, 1.25rem);
   }
 
   .nav-link {
