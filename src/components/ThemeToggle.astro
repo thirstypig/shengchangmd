@@ -73,7 +73,8 @@ const label = getTranslation(locale, 'toggleTheme');
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    /* 44px, WCAG 2.5.5 (AAA), like the other header controls (2026-12-07). */
+    /* 44px, WCAG 2.5.5 (AAA), like the other header controls (2026-12-07);
+       32px from 1280px, where the one-row header has no room (below). */
     min-width: 44px;
     min-height: 44px;
     padding: 0.25rem;
@@ -82,6 +83,13 @@ const label = getTranslation(locale, 'toggleTheme');
     border-radius: 3px;
     color: var(--text);
     cursor: pointer;
+  }
+
+  @media (min-width: 1280px) {
+    .theme-toggle {
+      min-width: 32px;
+      min-height: 32px;
+    }
   }
 
   .theme-toggle:hover {

@@ -104,7 +104,9 @@ const unavailableMarker = getTranslation(currentLocale, 'footer.englishOnly');
     display: inline-flex;
     align-items: center;
     /* 44x44, WCAG 2.5.5 (AAA), like the other header controls. Was 40px tall
-       (and "EN" 35px wide) until 2026-12-07. */
+       (and "EN" 35px wide) until 2026-12-07. From 1280px it returns to the
+       compact size: the one-row desktop header has no room (FontSizeControl
+       has the numbers). */
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
@@ -113,6 +115,13 @@ const unavailableMarker = getTranslation(currentLocale, 'footer.englishOnly');
     white-space: nowrap;
     border-bottom: 2px solid transparent;
     transition: border-color 0.2s;
+  }
+
+  @media (min-width: 1280px) {
+    .language-link {
+      min-width: 0;
+      min-height: 40px;
+    }
   }
 
   .language-link:hover {

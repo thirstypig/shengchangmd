@@ -83,7 +83,12 @@ for (const locale of LOCALES) {
 
 /*
   Owner, 2026-12-07 (from the design review): every header control is at least
-  44x44 CSS px, at every width. They were 32px (text size, theme) and 40px
+  44x44 CSS px below 1280px. From 1280 the one-row header with visible links
+  has no room for them (it overran its row by ~25px on macOS and pushed the
+  call button off screen in CI's Linux WebKit), so there the owner chose the
+  previous compact size, and the check is that every control sits inside the
+  header's own row, not merely inside the viewport: the overrun was invisible
+  to a viewport check on a Mac. They were 32px (text size, theme) and 40px
   (language links), sized against "the 24px AAA minimum", which is wrong: 24px
   is WCAG 2.2 AA (2.5.8); AAA (2.5.5) is 44px. Many of this practice's
   patients are older, and these controls exist for them.
@@ -94,11 +99,12 @@ for (const locale of LOCALES) {
   off the LEFT edge, where nothing scrolls and scrollWidth-based overflow
   checks cannot see it. Found by looking at a screenshot.
 */
-const TARGET_WIDTHS = [320, 390, 768, 1024, 1280];
+const TARGET_WIDTHS = [320, 390, 768, 1024];
+const ROW_CHECK_WIDTHS = [1280, 1440];
 const TARGET_SELECTOR = '.font-size-btn, .theme-toggle, .language-link, #mobile-menu-toggle, [data-header-call] a';
 
 for (const locale of LOCALES) {
-  test(`${locale}: header controls are at least 44x44 at every width`, async ({ page }) => {
+  test(`${locale}: header controls are at least 44x44 below 1280`, async ({ page }) => {
     const small: string[] = [];
     let checked = 0;
     for (const width of TARGET_WIDTHS) {
@@ -122,5 +128,30 @@ for (const locale of LOCALES) {
     }
     expect(checked, 'controls found (so this cannot pass on an empty header)').toBeGreaterThan(TARGET_WIDTHS.length * 5);
     expect(small, 'controls under 44x44 or off screen').toEqual([]);
+  });
+}
+
+for (const locale of LOCALES) {
+  test(`${locale}: from 1280 every header control fits inside the header row`, async ({ page }) => {
+    const over: string[] = [];
+    for (const width of ROW_CHECK_WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${prefix(locale)}/`);
+      const r = await page.evaluate((sel) => {
+        const row = document.querySelector('header [data-header-tools]')!.parentElement!;
+        const cs = getComputedStyle(row);
+        const box = row.getBoundingClientRect();
+        const left = box.left + parseFloat(cs.paddingLeft);
+        const right = box.right - parseFloat(cs.paddingRight);
+        const els = [...document.querySelectorAll(sel)].filter((el) => {
+          const b = el.getBoundingClientRect();
+          return b.width > 0 && (el as HTMLElement).checkVisibility({ visibilityProperty: true });
+        });
+        return { left, right, n: els.length, items: els.map((el) => { const b = el.getBoundingClientRect(); return { name: el.getAttribute('aria-label') || el.textContent?.trim() || '', l: b.left, r: b.right }; }) };
+      }, TARGET_SELECTOR);
+      expect(r.n, `@${width} controls found`).toBeGreaterThanOrEqual(5);
+      for (const it of r.items) if (it.l < r.left - 0.5 || it.r > r.right + 0.5) over.push(`@${width} "${it.name}" ${Math.round(it.l)}..${Math.round(it.r)} outside row ${Math.round(r.left)}..${Math.round(r.right)}`);
+    }
+    expect(over, 'controls overrunning the header row').toEqual([]);
   });
 }

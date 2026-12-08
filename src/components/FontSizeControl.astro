@@ -77,6 +77,18 @@ const t = (key: string) => getTranslation(locale, key);
     transition: background-color 0.2s, color 0.2s;
   }
 
+  /* From 1280px the one-row desktop header (links visible) cannot fit 44px
+     controls: links + 44px tools + the number button overran its 1,152px
+     row by ~25px on macOS and pushed the call button off screen in CI's
+     Linux WebKit. Owner's choice, 2026-12-07: 44px below 1280 (phones,
+     tablets, the links-in-menu band), the previous compact size above. */
+  @media (min-width: 1280px) {
+    .font-size-btn {
+      min-width: 32px;
+      min-height: 32px;
+    }
+  }
+
   .font-size-btn:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
