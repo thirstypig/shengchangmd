@@ -168,6 +168,12 @@ body {
    hours-and-address.spec.ts checks every page that does. */
 .hours-text {
   word-break: keep-all;
+  /* The range is unbreakable on purpose (practice.ts hours.weekday). As a
+     last resort, when it fits no line at all, it may break: at A+ 150% on a
+     320px phone in CI's Linux fonts it was 9px wider than the location
+     page's box, and as a grid item the box grew and scrolled the page.
+     `anywhere` also shrinks the box's minimum width (2026-12-08). */
+  overflow-wrap: anywhere;
 }
 
 /* Clearance for the mobile sticky call bar so it never covers content. */
