@@ -1,8 +1,14 @@
 # Setup plan (Vibe Coding Playbook, 2026-11-30)
 
-Plans only. Nothing here has been executed. Each item needs the owner's go-ahead.
+Plans only, except where marked. Each item needs the owner's go-ahead.
 
-## 1. Testing plan
+**Status, 2026-12-07:** §1 is done (PR #104, merged 2026-11-30): 41 Playwright
+specs in Chromium and WebKit, gating deploys. Flow 5 was replaced by a mobile-layout
+flow, because the About page lightbox moved to life.shengchangmd.com. In §2, the
+photo gallery row and step 4 are void for the same reason: the gallery, the
+recognition strip and `PhotoGallery.astro` left this repo on 2026-11-30.
+
+## 1. Testing plan (DONE, PR #104)
 
 **What exists today:** 16 vitest files (about 290 tests) under `tests/`, plus
 `npx tsc --noEmit` and the postbuild checks `scripts/verify-css.mjs` and
@@ -55,7 +61,7 @@ moves a route file.
 | Translations | all pages | `src/i18n/locales.ts`, `src/i18n/alternates.ts` (shared) |
 | I-693 exam | `immigration-medical-exam.astro` x3 | `src/data/immigrationExam.ts`, `ExamFacts.astro`, `WhatToBring.astro` |
 | Articles | `articles/*.astro` x3 | `src/data/articles.ts`, `ArticleByline.astro`, `ArticleSources.astro` |
-| Photo gallery | `about.astro` x3, `family-photos-2026.astro` | `src/data/galleryPhotos.ts`, `PhotoGallery.astro` |
+| ~~Photo gallery~~ | moved to life.shengchangmd.com, 2026-11-30 | — |
 | Editorial schedule | `schedule-7q2m4x.astro` | `src/data/schedule.enc.json`, `scripts/encrypt-schedule.mjs` |
 | Insurance coverage | `insurance.astro` x3 | inline in each route file |
 | Services | `services.astro` x3 | `ServiceCard.astro`, `ServiceIllustration.astro` |
@@ -68,9 +74,8 @@ moves a route file.
    an `index.ts`). Its tests already pin the registry.
 3. **I-693 exam** into `src/features/immigration-exam/`. Keep `WhatToBring`
    shared with articles through its public `index.ts`.
-4. **Photo gallery** into `src/features/gallery/`. The `BLOCKED` list in
-   `scripts/prepare-photo-assets.sh` and the gallery-unlisted test move with
-   their paths updated.
+4. ~~**Photo gallery**~~: void; the gallery moved to life.shengchangmd.com on
+   2026-11-30.
 5. **Insurance coverage**: move the coverage list markup into one component
    read by all three route files. Highest risk, because the load-bearing
    "office confirms your specific plan" qualifier must survive unchanged in all

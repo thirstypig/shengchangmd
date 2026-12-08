@@ -960,8 +960,9 @@ project rule wins, and a "Project rule above takes precedence" note says why.
   design; see Setup above.
 - Tests: `npx tsc --noEmit`, then `npm test` (vitest). `internal-links-exist`
   needs `dist/`; run it after a build with `REQUIRE_DIST=1`.
-- Playwright is **not** installed as a project dependency. Only the Playwright
-  MCP is used, ad hoc, for visual checks (`.playwright-mcp/` is gitignored).
+- Browser tests: `@playwright/test` (Chromium and WebKit) since PR #104, run by
+  `ci.yml` on pull requests and by `deploy.yml` before upload, so a red test
+  blocks the deploy. See the Playwright section above.
 
 ### Communication rules
 
@@ -990,9 +991,9 @@ project rule wins, and a "Project rule above takes precedence" note says why.
 - Every user-facing feature or page change needs a Playwright check of its main
   flow, in both themes and in all three locales where the page exists.
   - Project rule above takes precedence: "Deliberately narrow. Every test
-    prevents a regression that has actually happened here." Until Playwright is
-    installed (see `docs/setup-plan.md`), this check is a manual Playwright MCP
-    pass, reported as such and not as an automated test.
+    prevents a regression that has actually happened here." Add an automated
+    Playwright spec when the flow can regress; otherwise a manual browser pass,
+    reported as such and not as an automated test.
 - Run the full test suite (`npx tsc --noEmit`, `npm test`,
   `ALLOW_INDEXING=true npm run build`) and show me the results before saying a
   task is done.
