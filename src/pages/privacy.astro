@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { practice } from '@data/practice';
+import { analyticsId } from '@data/analytics';
 
 const title = `Privacy Policy | ${practice.doctorName}`;
 const description = `Privacy policy for the practice website of ${practice.doctorName}.`;
@@ -32,11 +33,35 @@ const telHref = practice.phoneHref;
         phone or in person at the office.
       </p>
 
-      <h2>This website does not use cookies or analytics</h2>
-      <p>
-        This site sets no cookies and runs no analytics, advertising, or tracking scripts of any
-        kind. No visit, click, or page view is recorded, measured, or shared with any third party.
-      </p>
+      {analyticsId ? (
+        <>
+          <h2 data-analytics-disclosure>This website uses Google Analytics</h2>
+          <p>
+            This site uses Google Analytics 4 to count visits: which pages are read, how visitors
+            found the site, roughly where they are (city or region), what kind of device and
+            browser they use, and which outside links they follow. Google Analytics sets cookies in
+            your browser to tell a returning visitor from a new one. It does not log or store IP
+            addresses. Google signals is turned on: for visitors signed in to Google who allow ad
+            personalization, Google may link visits to their Google account and report
+            demographics in aggregate. The office sees only those totals, never who a visitor is.
+            The site runs no advertising.
+          </p>
+          <p>
+            Because this site has no forms, nothing you could type into it is collected. To opt
+            out, use Google's{' '}
+            <a href="https://tools.google.com/dlpage/gaoptout">browser add-on</a> or block cookies
+            for this site.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>This website does not use cookies or analytics</h2>
+          <p>
+            This site sets no cookies and runs no analytics, advertising, or tracking scripts of any
+            kind. No visit, click, or page view is recorded, measured, or shared with any third party.
+          </p>
+        </>
+      )}
 
       <h2>What this site stores in your browser</h2>
       <p>
@@ -54,8 +79,9 @@ const telHref = practice.phoneHref;
       </ul>
       <p>
         Both are stored only on the device you're using, are never transmitted anywhere, and are
-        never seen by this office or by us. Clearing your browser's site data removes them. Nothing
-        else on this site is stored in this way.
+        never seen by this office or by us. Clearing your browser's site data removes them. Apart
+        from any Google Analytics cookies described above, nothing else on this site is stored in
+        your browser.
       </p>
 
       <h2>No forms collect information on this site</h2>
@@ -91,7 +117,7 @@ const telHref = practice.phoneHref;
         <a href={`mailto:${practice.email}`}>{practice.email}</a>.
       </p>
 
-      <p class="updated-note">This page was last reviewed on 2026-09-23.</p>
+      <p class="updated-note">This page was last reviewed on 2026-12-23.</p>
     </div>
   </section>
 </BaseLayout>

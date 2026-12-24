@@ -9,6 +9,7 @@ import Header from '@components/Header.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import JsonLd from '@components/JsonLd.astro';
 import WeChatQR from '@components/WeChatQR.astro';
+import Analytics from '@components/Analytics.astro';
 
 interface BreadcrumbItem {
   label: string;
@@ -104,6 +105,10 @@ const ogAlternates = ogLocaleAlternates(locale, canonicalUrl, pageFiles);
       It proves ownership only — it carries no tracking and sets no cookie.
     */}
     <meta name="google-site-verification" content="Z6lewsap55Qd9UnKoxwoXYyrT0ML0mBVlFpRF4YIuGM" />
+
+    {/* Google Analytics 4 (James, 2026-12-23): renders only with a real ID in
+        src/data/analytics.ts. The privacy page says so while it is on. */}
+    <Analytics />
 
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
 

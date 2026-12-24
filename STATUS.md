@@ -1,6 +1,6 @@
 # STATUS — shengchangmd
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-23
 
 ## One-line description
 Trilingual (English, Traditional Chinese, Simplified Chinese) static website for the family medicine practice of Sheng Chang, M.D., in San Gabriel, CA.
@@ -19,6 +19,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 - Repo: https://github.com/thirstypig/shengchangmd
 
 ## Shipped (last 60 days)
+- 2026-12-23: Google Analytics 4 (G-32Z532MWQ0) on every page built on BaseLayout, in all three locales. It loads only on shengchangmd.com itself, so previews and the CI browser tests never report to it. The privacy page now describes it (cookies, no stored IP addresses, Google signals on, how to opt out) and switches back to the "no analytics" wording if the ID is removed. The unlisted schedule page carries no analytics.
 - 2026-12-08: the location page's "View Full Hours" / 查看完整門診時間 link is an outline instead of a third filled red button, so the call and directions read as the main actions.
 - 2026-12-08: fixed phones scrolling sideways when the A+ text control is at 125% or 150% (six pages, up to 83px: hero headings, the About certification cards, services call buttons, the contact email). The home hero's call button is now filled, matching the header's.
 - 2026-12-08: the office hours range (上午9:00 – 下午1:00 / 9:00 AM – 1:00 PM) no longer breaks at the dash on phones, in all three languages; on the location page the label sits above the hours below 480px.
@@ -67,6 +68,7 @@ Trilingual (English, Traditional Chinese, Simplified Chinese) static website for
 4. Deferred: Spanish/Vietnamese pages (needs fluent reviewer), attorney referral page.
 
 ## Decisions changed recently
+- 2026-12-23: The site counts visits with Google Analytics 4, with Google signals on. Why: Jimmy wanted analytics across all the family sites. The privacy page previously promised no cookies or analytics and was rewritten in the same change. No analytics on any future appointment or intake form.
 - From 1280px the header keeps compact text-size/theme/language controls; below that they are 44x44 (owner, 2026-12-07). Why: visible nav links, 44px controls and the number button do not fit the 1,152px row in any font.
 - Only the header and the home hero call buttons are filled; other call buttons stay outlined, and the location page's full-hours link became an outline (2026-12-07/08). Why: one filled style for the one primary action.
 - The Chinese location pages keep the street address in English, with a short Chinese note that it is for navigation and mail (2026-12-07). Why: a translated street name would be an invented fact, and mail, GPS and ride apps need the English form.
